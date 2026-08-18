@@ -10,7 +10,6 @@ import OTPVerify from '../screens/Auth/ForgetPassword/OTPVerify';
 import CreateNewPassword from '../screens/Auth/ForgetPassword/CreateNewPassword';
 import LocationAccess from '../screens/Location/LocationAccess';
 import LocationSearch from '../screens/Location/LocationSearch';
-import HomeScreen from './Screens/HomeScreen';
 import Notifications from '../screens/Notification/Notifications';
 import SearchScreen from '../screens/SearchScreen/SearchScreen';
 import SearchResult from '../screens/SearchScreen/SearchResults';

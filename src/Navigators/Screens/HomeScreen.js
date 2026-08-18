@@ -1,7 +1,6 @@
 import {
   View,
   Text,
-  SafeAreaView,
   TextInput,
   Alert,
   ScrollView,
@@ -15,9 +14,11 @@ import { HomeScreenStyles } from '../../utils/Style';
 import { Ionicons } from '@react-native-vector-icons/ionicons';
 import useResponsive from '../../hooks/useResponsive';
 import { ButtonTextFontSize, RegularTextFontSize } from '../../utils/Fontsize';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialDesignIcons } from '@react-native-vector-icons/material-design-icons';
 
 const { width } = Dimensions.get('window');
+const BANNER_WIDTH = width - 32; // Responsive padding balance
 
 // Banner Dummy Data
 const banners = [
@@ -94,28 +95,43 @@ const products = [
 
 export default function HomeScreen({
   navigation,
-  savedItems,
+  savedItems = [],
   toggleSave,
   selectedLocation,
   addToCart,
 }) {
-  const { isSmall, isMedium, isLarge } = useResponsive();
+  const { getResponsiveValue } = useResponsive();
   const [location, setLocation] = useState(null);
   const [search, setSearch] = useState('');
 
   // Banner Autoplay Logic
   const bannerRef = useRef(null);
-  const [activeBanner, setActiveBanner] = useState(0);
+  // const [activeBanner, setActiveBanner] = useState(0);
 
+  // useEffect(() => {
+  //   const interval = setInterval(() => {
+  //     let nextIndex =
+  //       activeBanner === banners.length - 1 ? 0 : activeBanner + 1;
+  //     setActiveBanner(nextIndex);
+  //     bannerRef.current?.scrollToIndex({ index: nextIndex, animated: true });
+  //   }, 3000);
+  //   return () => clearInterval(interval);
+  // }, [activeBanner]);
+  const activeIndexRef = useRef(0);
+
+  // Safe Autoplay Effect
   useEffect(() => {
     const interval = setInterval(() => {
       let nextIndex =
-        activeBanner === banners.length - 1 ? 0 : activeBanner + 1;
-      setActiveBanner(nextIndex);
+        activeIndexRef.current === banners.length - 1
+          ? 0
+          : activeIndexRef.current + 1;
+      activeIndexRef.current = nextIndex;
       bannerRef.current?.scrollToIndex({ index: nextIndex, animated: true });
-    }, 3000);
+    }, 3500);
+
     return () => clearInterval(interval);
-  }, [activeBanner]);
+  }, []);
 
   React.useEffect(() => {
     if (selectedLocation) {
@@ -133,7 +149,7 @@ export default function HomeScreen({
         onPress={() =>
           navigation.navigate('ProductDetails', {
             product: item,
-            addToCart: addToCart, // <--- Params mein bhejein
+            addToCart,
           })
         }
       >
@@ -155,9 +171,7 @@ export default function HomeScreen({
           style={[
             HomeScreenStyles.productName,
             {
-              fontSize: isSmall
-                ? RegularTextFontSize.small
-                : RegularTextFontSize.medium,
+              fontSize: getResponsiveValue(RegularTextFontSize),
             },
           ]}
           numberOfLines={2}
@@ -169,9 +183,7 @@ export default function HomeScreen({
             style={[
               HomeScreenStyles.currentPrice,
               {
-                fontSize: isSmall
-                  ? RegularTextFontSize.medium
-                  : RegularTextFontSize.large,
+                fontSize: getResponsiveValue(RegularTextFontSize),
               },
             ]}
           >
@@ -181,7 +193,7 @@ export default function HomeScreen({
             style={[
               HomeScreenStyles.oldPrice,
               {
-                fontSize: RegularTextFontSize.small,
+                fontSize: getResponsiveValue(RegularTextFontSize),
               },
             ]}
           >
@@ -194,7 +206,7 @@ export default function HomeScreen({
             style={[
               HomeScreenStyles.ratingText,
               {
-                fontSize: RegularTextFontSize.small,
+                fontSize: getResponsiveValue(RegularTextFontSize),
               },
             ]}
           >
@@ -213,9 +225,7 @@ export default function HomeScreen({
             style={[
               HomeScreenStyles.locationHeading,
               {
-                fontSize: isSmall
-                  ? RegularTextFontSize.small
-                  : RegularTextFontSize.medium,
+                fontSize: getResponsiveValue(RegularTextFontSize),
               },
             ]}
           >
@@ -227,9 +237,7 @@ export default function HomeScreen({
                 style={[
                   HomeScreenStyles.locationText,
                   {
-                    fontSize: isSmall
-                      ? RegularTextFontSize.medium
-                      : RegularTextFontSize.large,
+                    fontSize: getResponsiveValue(RegularTextFontSize),
                   },
                 ]}
               >
@@ -252,11 +260,7 @@ export default function HomeScreen({
           style={[
             HomeScreenStyles.input,
             {
-              fontSize: isSmall
-                ? RegularTextFontSize.small
-                : isMedium
-                ? RegularTextFontSize.medium
-                : RegularTextFontSize.large,
+              fontSize: getResponsiveValue(RegularTextFontSize),
             },
           ]}
           onFocus={() => navigation.navigate('SearchScreen')} // <--- Yahan navigate karwa dein
@@ -292,9 +296,7 @@ export default function HomeScreen({
                 style={[
                   HomeScreenStyles.sectionTitle,
                   {
-                    fontSize: isSmall
-                      ? ButtonTextFontSize.small
-                      : ButtonTextFontSize.medium,
+                    fontSize: getResponsiveValue(ButtonTextFontSize),
                   },
                 ]}
               >
@@ -327,7 +329,7 @@ export default function HomeScreen({
                     style={[
                       HomeScreenStyles.catText,
                       {
-                        fontSize: RegularTextFontSize.small,
+                        fontSize: getResponsiveValue(RegularTextFontSize),
                       },
                     ]}
                   >
@@ -351,7 +353,7 @@ export default function HomeScreen({
                   <Image
                     source={{ uri: item.image }}
                     style={{
-                      width: width - 20,
+                      width: BANNER_WIDTH,
                       height: 160,
                       borderRadius: 15,
                     }}
@@ -366,9 +368,7 @@ export default function HomeScreen({
                 HomeScreenStyles.sectionTitle,
                 {
                   marginBottom: 10,
-                  fontSize: isSmall
-                    ? ButtonTextFontSize.small
-                    : ButtonTextFontSize.medium,
+                  fontSize: getResponsiveValue(ButtonTextFontSize),
                 },
               ]}
             >

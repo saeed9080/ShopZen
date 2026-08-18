@@ -1,265 +1,287 @@
+//** */ Base Theme Palette (Single Source of Truth)
+export const Palette = {
+  primary: '#452CE8',
+  primaryDark: '#3520BD',
+  background: '#FFFFFF',
+  textBold: '#323135',
+  textRegular: '#68656E',
+  textMuted: '#999999',
+  border: '#CCCCCC',
+  borderLight: '#EEEEEE',
+  error: '#FF3B30',
+  star: '#FFD700',
+  white: '#FFFFFF',
+  black: '#000000',
+  overlay: 'rgba(0, 0, 0, 0.5)',
+};
 //** ************************** SplashScreen ******************************
 export const SplashScreenColors = {
-  backgroundColor: '#452CE8',
+  backgroundColor: Palette.primary,
 };
 
 //** ************************** OnboardingScreen ******************************
 export const OnboardingScreenColors = {
-  backgroundColor: '#FFFFFF',
-  buttonBackgroundColor: '#452CE8',
-  buttonTextColor: '#FFFFFF',
-  BoldTextColor: '#323135',
-  RegularTextColor: '#68656E',
+  backgroundColor: Palette.background,
+  buttonBackgroundColor: Palette.primary,
+  buttonTextColor: Palette.white,
+  BoldTextColor: Palette.textBold,
+  RegularTextColor: Palette.textRegular,
 };
 
 //** ************************** LoginOptions ******************************
 export const LoginOptionsColors = {
-  backgroundColor: '#FFFFFF',
-  buttonBorderColor: '#452CE8',
-  buttonBackgroundColor: '#452CE8',
-  loginButtonTextColor: '#000',
-  buttonTextColor: '#fff',
-  BoldTextColor: '#323135',
-  RegularTextColor: '#68656E',
-  LineColor: '#68656E',
-  signupTextColor: '#452CE8',
+  backgroundColor: Palette.background,
+  buttonBorderColor: Palette.primary,
+  buttonBackgroundColor: Palette.primary,
+  loginButtonTextColor: Palette.black,
+  buttonTextColor: Palette.white,
+  BoldTextColor: Palette.textBold,
+  RegularTextColor: Palette.textRegular,
+  LineColor: Palette.textRegular,
+  signupTextColor: Palette.primary,
 };
 
 //** ************************** Login ******************************
 export const LoginColors = {
-  backgroundColor: '#FFFFFF',
-  buttonBackgroundColor: '#452CE8',
-  buttonTextColor: '#fff',
-  BoldTextColor: '#323135',
-  RegularTextColor: '#68656E',
-  borderColor: '#ccc',
-  placeholderTextColor: '#68656E',
-  forgotPasswordTextColor: '#68656E',
-};
-
-//** ************************** LoginModal ******************************
-export const LoginModalColors = {
-  backgroundColor: '#FFFFFF',
-  modalContainerBackgroundColor: 'rgba(0, 0, 0, 0.5)',
-  buttonBackgroundColor: '#452CE8',
-  buttonTextColor: '#fff',
-  BoldTextColor: '#323135',
-  modalViewShadowColor: '#000',
+  backgroundColor: Palette.background,
+  buttonBackgroundColor: Palette.primary,
+  buttonTextColor: Palette.white,
+  BoldTextColor: Palette.textBold,
+  RegularTextColor: Palette.textRegular,
+  borderColor: Palette.border,
+  placeholderTextColor: Palette.textRegular,
+  forgotPasswordTextColor: Palette.textRegular,
 };
 
 //** ************************** Signup ******************************
 export const SignupColors = {
-  backgroundColor: '#FFFFFF',
-  buttonBackgroundColor: '#452CE8',
-  buttonTextColor: '#fff',
-  BoldTextColor: '#323135',
-  borderColor: '#ccc',
-  forgotPasswordTextColor: '#68656E',
+  backgroundColor: Palette.background,
+  buttonBackgroundColor: Palette.primary,
+  buttonTextColor: Palette.white,
+  BoldTextColor: Palette.textBold,
+  borderColor: Palette.border,
+  forgotPasswordTextColor: Palette.textRegular,
   checkboxBorderColor: '#888',
 };
 
-//** ************************** SignupModal ******************************
-export const SignupModalColors = {
-  backgroundColor: '#FFFFFF',
-  modalContainerBackgroundColor: 'rgba(0, 0, 0, 0.5)',
-  buttonBackgroundColor: '#452CE8',
-  buttonTextColor: '#fff',
-  BoldTextColor: '#323135',
-  modalViewShadowColor: '#000',
+//** ************************** Login&SignupModal ******************************
+export const AuthModalColors = {
+  backgroundColor: Palette.background,
+  modalContainerBackgroundColor: Palette.overlay,
+  buttonBackgroundColor: Palette.primary,
+  buttonTextColor: Palette.white,
+  BoldTextColor: Palette.textBold,
+  modalViewShadowColor: Palette.black,
 };
 
 //** ************************** Terms&ConditionsModal ******************************
 export const TermsAndConditionsModalColors = {
-  backgroundColor: '#FFFFFF',
-  modalContainerBackgroundColor: 'rgba(0, 0, 0, 0.5)',
-  buttonBackgroundColor: '#452CE8',
-  buttonTextColor: '#fff',
-  BoldTextColor: '#323135',
-  modalViewShadowColor: '#000',
+  backgroundColor: Palette.background,
+  modalContainerBackgroundColor: Palette.overlay,
+  buttonBackgroundColor: Palette.primary,
+  buttonTextColor: Palette.white,
+  BoldTextColor: Palette.textBold,
+  modalViewShadowColor: Palette.black,
 };
 
 //** ************************** ForgetPassword ******************************
 export const ForgetPasswordColors = {
-  backgroundColor: '#FFFFFF',
-  buttonBackgroundColor: '#452CE8',
-  buttonTextColor: '#fff',
-  BoldTextColor: '#323135',
-  RegularTextColor: '#68656E',
-  borderColor: '#ccc',
-  placeholderTextColor: '#68656E',
+  backgroundColor: Palette.background,
+  buttonBackgroundColor: Palette.primary,
+  buttonTextColor: Palette.white,
+  BoldTextColor: Palette.textBold,
+  RegularTextColor: Palette.textRegular,
+  borderColor: Palette.border,
+  placeholderTextColor: Palette.textRegular,
 };
 
 //** ************************** OTPVerify ******************************
 export const OTPVerifyColors = {
-  backgroundColor: '#FFFFFF',
-  buttonBackgroundColor: '#452CE8',
-  buttonTextColor: '#fff',
-  BoldTextColor: '#323135',
-  RegularTextColor: '#68656E',
-  underlineStyleBaseBorderColor: '#999999',
+  backgroundColor: Palette.background,
+  buttonBackgroundColor: Palette.primary,
+  buttonTextColor: Palette.white,
+  BoldTextColor: Palette.textBold,
+  RegularTextColor: Palette.textRegular,
+  underlineStyleBaseBorderColor: Palette.textMuted,
   underlineStyleBaseColor: '#333333',
   underlineStyleHighLightedBorderColor: '#333333',
 };
 
 //** ************************** CreateNewPassword ******************************
 export const CreateNewPasswordColors = {
-  backgroundColor: '#FFFFFF',
-  buttonBackgroundColor: '#452CE8',
-  buttonTextColor: '#fff',
-  BoldTextColor: '#323135',
-  borderColor: '#ccc',
+  backgroundColor: Palette.background,
+  buttonBackgroundColor: Palette.primary,
+  buttonTextColor: Palette.white,
+  BoldTextColor: Palette.textBold,
+  borderColor: Palette.border,
 };
 
 //** ************************** CreateNewPasswordModal ******************************
 export const CreateNewPasswordModalColors = {
-  backgroundColor: '#FFFFFF',
-  buttonBackgroundColor: '#452CE8',
-  buttonTextColor: '#fff',
-  BoldTextColor: '#323135',
-  modalContainerBackgroundColor: 'rgba(0, 0, 0, 0.5)',
-  modalViewShadowColor: '#000',
+  backgroundColor: Palette.background,
+  buttonBackgroundColor: Palette.primary,
+  buttonTextColor: Palette.white,
+  BoldTextColor: Palette.textBold,
+  modalContainerBackgroundColor: Palette.overlay,
+  modalViewShadowColor: Palette.black,
 };
 
 //** ************************** LocationAccess ******************************
 export const LocationAccessColors = {
-  backgroundColor: '#FFFFFF',
-  BoldTextColor: '#323135',
-  RegularTextColor: '#68656E',
-  buttonBackgroundColor: '#452CE8',
-  buttonTextColor1: '#fff',
-  buttonTextColor2: '#452CE8',
+  backgroundColor: Palette.background,
+  BoldTextColor: Palette.textBold,
+  RegularTextColor: Palette.textRegular,
+  buttonBackgroundColor: Palette.primary,
+  buttonTextColor1: Palette.white,
+  buttonTextColor2: Palette.primary,
 };
 
 //** ************************** LocationSearch ******************************
 export const LocationSearchColors = {
-  backgroundColor: '#FFFFFF',
-  BoldTextColor: '#323135',
-  borderColor: '#ccc',
-  buttonBorderBottomColor: '#ccc',
-  buttonTextColor: '#000',
+  backgroundColor: Palette.background,
+  BoldTextColor: Palette.textBold,
+  borderColor: Palette.border,
+  buttonBorderBottomColor: Palette.border,
+  buttonTextColor: Palette.black,
   borderBottomColor: '#ddd',
 };
 
 //** ************************** HomeScreen ******************************
 export const HomeScreenColors = {
-  backgroundColor: '#FFFFFF',
-  LocationHeadingColor: '#68656E',
+  backgroundColor: Palette.background,
+  LocationHeadingColor: Palette.textRegular,
   LocationColor: '#333',
-  searchBackgroundColor: '#ffffff',
-  InputBorderColor: '#eee',
-  sectionTitleColor: '#323135',
-  viewAllColor: '#68656E',
+  searchBackgroundColor: Palette.white,
+  InputBorderColor: Palette.borderLight,
+  sectionTitleColor: Palette.textBold,
+  viewAllColor: Palette.textRegular,
   catIconBackgroundColor: '#DAE2FF',
   catTextColor: '#555',
-  productCardBackgroundColor: '#FFFFFF',
-  productCardShadowColor: '#000',
-  searchWrapperShadowColor: '#000',
-  wishlistBtnBackgroundColor: '#FFFFFF',
+  productCardBackgroundColor: Palette.white,
+  productCardShadowColor: Palette.black,
+  searchWrapperShadowColor: Palette.black,
+  wishlistBtnBackgroundColor: Palette.white,
   productNameColor: '#333',
-  currentPriceColor: '#452CE8',
-  oldPriceColor: '#999',
+  currentPriceColor: Palette.primary,
+  oldPriceColor: Palette.textMuted,
   ratingTextColor: '#666',
 };
 
 //** ************************** Notification ******************************
 export const NotificationColors = {
-  backgroundColor: '#FFFFFF',
-  BoldTextColor: '#323135',
-  RegularTextColor: '#68656E',
+  backgroundColor: Palette.background,
+  BoldTextColor: Palette.textBold,
+  RegularTextColor: Palette.textRegular,
   placeholderTextColor: '#C7C7CD',
-  deleteBoxBackgroundColor: '#FF3B30',
+  deleteBoxBackgroundColor: Palette.error,
   separatorBackgroundColor: '#F0F0F0',
   iconBoxBorderColor: '#E0E0E0',
 };
 
 //** ************************** SearchScreen ******************************
 export const SearchScreenColors = {
-  backgroundColor: '#FFFFFF',
-  searchBackgroundColor: '#ffffff',
-  popularSearchesTextColor: '#000',
-  clearAllTextColor: '#68656E',
-  inputBorderColor: '#452CE8',
+  backgroundColor: Palette.background,
+  searchBackgroundColor: Palette.white,
+  popularSearchesTextColor: Palette.black,
+  clearAllTextColor: Palette.textRegular,
+  inputBorderColor: Palette.primary,
   historyTextColor: '#555',
-  historyItemBorderColor: '#999',
-  noResultTitleColor: '#323135',
-  searchWrapperShadowColor: '#000',
+  historyItemBorderColor: Palette.textMuted,
+  noResultTitleColor: Palette.textBold,
+  searchWrapperShadowColor: Palette.black,
 };
 
 //** ************************** SearchResultsScreen ******************************
 export const SearchResultsColors = {
-  backgroundColor: '#FFFFFF',
-  headerTitleColor: '#323135',
-  countTextColor: '#68656E',
+  backgroundColor: Palette.background,
+  headerTitleColor: Palette.textBold,
+  countTextColor: Palette.textRegular,
   imageContainerBackgroundColor: '#F5F5F5',
-  wishlistBtnBackgroundColor: '#FFFFFF',
-  currentPriceColor: '#452CE8',
-  oldPriceColor: '#999',
+  wishlistBtnBackgroundColor: Palette.white,
+  currentPriceColor: Palette.primary,
+  oldPriceColor: Palette.textMuted,
   ratingTextColor: '#666',
-  productNameColor: '#323135',
-  productCardShadowColor: '#000',
+  productNameColor: Palette.textBold,
+  productCardShadowColor: Palette.black,
 };
 
 //** ************************** ProductDetailsScreen ******************************
 export const ProductDetailsColors = {
-  backgroundColor: '#FFFFFF',
-  wishlistBtnBackgroundColor: '#FFFFFF',
-  thumbnailBorderColor: '#eee',
-  productTitle: '#323135',
-  price: '#323135',
-  ratingText: '#68656E',
-  description: '#68656E',
-  readMore: '#452CE8',
-  sizeBox: '#eee',
-  selectedSizeBoxBackgroundColor: '#452CE8',
-  selectedSizeBoxBorderColor: '#452CE8',
-  selectedSizeText: '#ffffff',
-  selectedColorCircle: '#eee',
-  accordionHeader: '#eee',
-  overallRatingRow: '#eee',
-  overallText: '#68656E',
-  totalRatings: '#68656E',
-  reviewerName: '#68656E',
-  reviewTitle: '#323135',
-  reviewText: '#68656E',
-  reviewDate: '#68656E',
-  viewAllReviews: '#eee',
-  cartBtn: '#452CE8',
-  cartBtnText: '#FFFFFF',
+  backgroundColor: Palette.background,
+  wishlistBtnBackgroundColor: Palette.white,
+  thumbnailBorderColor: Palette.borderLight,
+  productTitle: Palette.textBold,
+  price: Palette.textBold,
+  ratingText: Palette.textRegular,
+  description: Palette.textRegular,
+  readMore: Palette.primary,
+  sizeBox: Palette.borderLight,
+  selectedSizeBoxBackgroundColor: Palette.primary,
+  selectedSizeBoxBorderColor: Palette.primary,
+  selectedSizeText: Palette.white,
+  selectedColorCircle: Palette.borderLight,
+  accordionHeader: Palette.borderLight,
+  overallRatingRow: Palette.borderLight,
+  overallText: Palette.textRegular,
+  totalRatings: Palette.textRegular,
+  reviewerName: Palette.textRegular,
+  reviewTitle: Palette.textBold,
+  reviewText: Palette.textRegular,
+  reviewDate: Palette.textRegular,
+  viewAllReviews: Palette.borderLight,
+  cartBtn: Palette.primary,
+  cartBtnText: Palette.white,
 };
 
 //** ************************** AllReviewsScreen ******************************
 export const AllReviewsColors = {
-  backgroundColor: '#FFFFFF',
+  backgroundColor: Palette.background,
   headerBorderBottomColor: '#F5F5F5',
-  totalReviewsText: '#68656E',
-  barBg: '#EEE',
-  barFill: '#FFD700',
-  barNum: '#68656E',
-  chipBorderColor: '#EEE',
-  activeChipBackgroundColor: '#452CE8',
-  activeChipBorderColor: '#452CE8',
-  chipTextColor: '#68656E',
-  activeChipTextColor: '#FFF',
+  totalReviewsText: Palette.textRegular,
+  barBg: Palette.borderLight,
+  barFill: Palette.star,
+  barNum: Palette.textRegular,
+  chipBorderColor: Palette.borderLight,
+  activeChipBackgroundColor: Palette.primary,
+  activeChipBorderColor: Palette.primary,
+  chipTextColor: Palette.textRegular,
+  activeChipTextColor: Palette.white,
   reviewCardBorderBottomColor: '#F5F5F5',
-  reviewDate: '#999',
-  reviewComment: '#68656E',
+  reviewDate: Palette.textMuted,
+  reviewComment: Palette.textRegular,
 };
 
 //** ************************** WishlistScreen ******************************
 export const WishlistColors = {
-  backgroundColor: '#FFFFFF',
-  countTextColor: '#68656E',
-  productCardBackgroundColor: '#FFFFFF',
-  wishlistBtnBackgroundColor: '#FFFFFF',
+  backgroundColor: Palette.background,
+  countTextColor: Palette.textRegular,
+  productCardBackgroundColor: Palette.white,
+  wishlistBtnBackgroundColor: Palette.white,
   productNameColor: '#333',
-  currentPriceColor: '#452CE8',
-  oldPriceColor: '#999',
+  currentPriceColor: Palette.primary,
+  oldPriceColor: Palette.textMuted,
   ratingTextColor: '#666',
   iconCircleBackgroundColor: '#F0EFFF',
-  emptyTitleColor: '#323135',
-  emptySubtitleColor: '#68656E',
-  exploreBtnBackgroundColor: '#452CE8',
-  exploreBtnTextColor: '#FFFFFF',
-  productCardShadowColor: '#000',
-  headerTitleColor: '#323135',
+  emptyTitleColor: Palette.textBold,
+  emptySubtitleColor: Palette.textRegular,
+  exploreBtnBackgroundColor: Palette.primary,
+  exploreBtnTextColor: Palette.white,
+  productCardShadowColor: Palette.black,
+  headerTitleColor: Palette.textBold,
+};
+
+//** ************************** CartScreen ******************************
+export const CartColors = {
+  backgroundColor: Palette.background,
+  categoryColor: Palette.textMuted,
+  priceColor: Palette.primary,
+  quantityButtonColor: Palette.borderLight,
+  totalPriceColor: Palette.primary,
+  checkoutButtonColor: Palette.primary,
+  checkoutButtonTextColor: Palette.white,
+  modalOverlayColor: Palette.overlay,
+  modalContentBackgroundColor: Palette.white,
+  confirmBtnTextColor: Palette.white,
+  emptyTitleColor: Palette.textBold,
+  totalBorderColor: Palette.borderLight,
 };

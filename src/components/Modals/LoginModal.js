@@ -11,7 +11,7 @@ import Animated, {
 import useResponsive from '../../hooks/useResponsive';
 
 export default function LoginModal({ modalVisible, setModalVisible }) {
-  const { isSmall, isMedium } = useResponsive();
+  const { getResponsiveValue } = useResponsive();
   const [doneEnabled, setDoneEnabled] = React.useState(false);
 
   // Animation value
@@ -52,8 +52,16 @@ export default function LoginModal({ modalVisible, setModalVisible }) {
           <View style={LoginModalStyles.successContainer}>
             <LottieView
               style={{
-                width: isSmall ? 50 : isMedium ? 100 : 150,
-                height: isSmall ? 50 : isMedium ? 100 : 150,
+                width: getResponsiveValue({
+                  small: 50,
+                  medium: 100,
+                  large: 150,
+                }),
+                height: getResponsiveValue({
+                  small: 50,
+                  medium: 100,
+                  large: 150,
+                }),
               }}
               source={require('../../assets/JSONFiles/Success.json')}
               autoPlay
@@ -66,11 +74,7 @@ export default function LoginModal({ modalVisible, setModalVisible }) {
               style={[
                 LoginModalStyles.boldText,
                 {
-                  fontSize: isSmall
-                    ? BoldTextFontSize.small
-                    : isMedium
-                    ? BoldTextFontSize.medium
-                    : BoldTextFontSize.large,
+                  fontSize: getResponsiveValue(BoldTextFontSize),
                 },
               ]}
             >
@@ -89,11 +93,7 @@ export default function LoginModal({ modalVisible, setModalVisible }) {
               style={[
                 LoginModalStyles.buttonText,
                 {
-                  fontSize: isSmall
-                    ? ButtonTextFontSize.small
-                    : isMedium
-                    ? ButtonTextFontSize.medium
-                    : ButtonTextFontSize.large,
+                  fontSize: getResponsiveValue(ButtonTextFontSize),
                 },
               ]}
             >

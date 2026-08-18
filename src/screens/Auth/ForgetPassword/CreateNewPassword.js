@@ -1,30 +1,28 @@
-import {
-  Alert,
-  SafeAreaView,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { Text, TextInput, TouchableOpacity, View } from 'react-native';
 import React, { useState, useEffect } from 'react';
-import { CreateNewPasswordStyles } from '../../../utils/Style';
+import {
+  CreateNewPasswordModalStyles,
+  CreateNewPasswordStyles,
+} from '../../../utils/Style';
 import {
   BoldTextFontSize,
   ButtonTextFontSize,
   RegularTextFontSize,
 } from '../../../utils/Fontsize';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialDesignIcons } from '@react-native-vector-icons/material-design-icons';
 import useResponsive from '../../../hooks/useResponsive';
-import CreateNewPasswordModal from '../../../components/Modals/CreateNewPasswordModal';
+// import CreateNewPasswordModal from '../../../components/Modals/CreateNewPasswordModal';
+import SuccessActionModal from '../../../components/Modals/SuccessActionModal';
 
 export default function CreateNewPassword({ navigation }) {
-  const { width, height, isSmall, isMedium, isLarge } = useResponsive();
+  const { getResponsiveValue } = useResponsive();
   const [newPassword, setNewPassword] = useState('');
   const [confirmNewPassword, setConfirmNewPassword] = useState('');
   const [newPasswordVisible, setNewPasswordVisible] = useState(false);
   const [confirmNewPasswordVisible, setConfirmNewPasswordVisible] =
     useState(false);
-  const [modalVisible, setModalVisible] = useState(false);
+  const [isModalVisible, setModalVisible] = useState(false);
 
   // ✅ State for messages
   const [message, setMessage] = useState('');
@@ -85,11 +83,7 @@ export default function CreateNewPassword({ navigation }) {
           style={[
             CreateNewPasswordStyles.boldText,
             {
-              fontSize: isSmall
-                ? BoldTextFontSize.small
-                : isMedium
-                ? BoldTextFontSize.medium
-                : BoldTextFontSize.large,
+              fontSize: getResponsiveValue(BoldTextFontSize),
             },
           ]}
         >
@@ -103,11 +97,7 @@ export default function CreateNewPassword({ navigation }) {
           style={[
             CreateNewPasswordStyles.labelText,
             {
-              fontSize: isSmall
-                ? RegularTextFontSize.small
-                : isMedium
-                ? RegularTextFontSize.medium
-                : RegularTextFontSize.large,
+              fontSize: getResponsiveValue(RegularTextFontSize),
             },
           ]}
         >
@@ -118,11 +108,7 @@ export default function CreateNewPassword({ navigation }) {
             style={[
               CreateNewPasswordStyles.input,
               {
-                fontSize: isSmall
-                  ? RegularTextFontSize.small
-                  : isMedium
-                  ? RegularTextFontSize.medium
-                  : RegularTextFontSize.large,
+                fontSize: getResponsiveValue(RegularTextFontSize),
               },
             ]}
             placeholder="Enter your new password..."
@@ -148,11 +134,7 @@ export default function CreateNewPassword({ navigation }) {
           style={[
             CreateNewPasswordStyles.labelText,
             {
-              fontSize: isSmall
-                ? RegularTextFontSize.small
-                : isMedium
-                ? RegularTextFontSize.medium
-                : RegularTextFontSize.large,
+              fontSize: getResponsiveValue(RegularTextFontSize),
             },
           ]}
         >
@@ -163,11 +145,7 @@ export default function CreateNewPassword({ navigation }) {
             style={[
               CreateNewPasswordStyles.input,
               {
-                fontSize: isSmall
-                  ? RegularTextFontSize.small
-                  : isMedium
-                  ? RegularTextFontSize.medium
-                  : RegularTextFontSize.large,
+                fontSize: getResponsiveValue(RegularTextFontSize),
               },
             ]}
             placeholder="Enter your confirm password..."
@@ -201,20 +179,24 @@ export default function CreateNewPassword({ navigation }) {
           style={[
             CreateNewPasswordStyles.buttonText,
             {
-              fontSize: isSmall
-                ? ButtonTextFontSize.small
-                : isMedium
-                ? ButtonTextFontSize.medium
-                : ButtonTextFontSize.large,
+              fontSize: getResponsiveValue(ButtonTextFontSize),
             },
           ]}
         >
           Update Password
         </Text>
       </TouchableOpacity>
-      <CreateNewPasswordModal
+      {/* <CreateNewPasswordModal
         modalVisible={modalVisible}
         setModalVisible={setModalVisible}
+      /> */}
+      <SuccessActionModal
+        modalVisible={isModalVisible}
+        setModalVisible={setModalVisible}
+        title="Password updated Successfully!"
+        buttonText="Continue to Login"
+        styles={CreateNewPasswordModalStyles}
+        onPressAction={() => navigation.navigate('Login')}
       />
     </SafeAreaView>
   );

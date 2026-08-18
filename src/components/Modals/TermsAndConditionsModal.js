@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -18,27 +18,31 @@ import Animated, {
   useSharedValue,
   useAnimatedStyle,
   withTiming,
+  runOnJS,
 } from 'react-native-reanimated';
 
 export default function TermsAndConditionsModal({
   modalVisible,
   setModalVisible,
 }) {
-  const { isSmall, isMedium } = useResponsive();
+  const { getResponsiveValue } = useResponsive();
+  const [showModalInternal, setShowModalInternal] = useState(modalVisible);
 
   // Animation value
   const translateY = useSharedValue(300); // start from bottom
 
   useEffect(() => {
     if (modalVisible) {
-      // Slide in animation
+      setShowModalInternal(true);
       translateY.value = withTiming(0, { duration: 400 });
     } else {
-      // Slide out animation
-      translateY.value = withTiming(300, { duration: 400 });
+      translateY.value = withTiming(300, { duration: 300 }, isFinished => {
+        if (isFinished) {
+          runOnJS(setShowModalInternal)(false);
+        }
+      });
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [modalVisible]);
+  }, [modalVisible, translateY]);
 
   const animatedStyle = useAnimatedStyle(() => {
     return {
@@ -46,10 +50,12 @@ export default function TermsAndConditionsModal({
     };
   });
 
+  if (!showModalInternal) return null;
+
   return (
     <Modal
       transparent={true}
-      visible={modalVisible}
+      visible={showModalInternal}
       animationType="none" // disable default
       onRequestClose={() => {
         Alert.alert('Modal has been closed.');
@@ -65,11 +71,7 @@ export default function TermsAndConditionsModal({
               style={[
                 TermsAndConditionsModalStyles.boldText,
                 {
-                  fontSize: isSmall
-                    ? BoldTextFontSize.small
-                    : isMedium
-                    ? BoldTextFontSize.medium
-                    : BoldTextFontSize.large,
+                  fontSize: getResponsiveValue(BoldTextFontSize),
                 },
               ]}
             >
@@ -81,11 +83,7 @@ export default function TermsAndConditionsModal({
               style={[
                 TermsAndConditionsModalStyles.text,
                 {
-                  fontSize: isSmall
-                    ? RegularTextFontSize.small
-                    : isMedium
-                    ? RegularTextFontSize.medium
-                    : RegularTextFontSize.large,
+                  fontSize: getResponsiveValue(RegularTextFontSize),
                 },
               ]}
             >
@@ -106,11 +104,7 @@ export default function TermsAndConditionsModal({
               style={[
                 TermsAndConditionsModalStyles.buttonText,
                 {
-                  fontSize: isSmall
-                    ? ButtonTextFontSize.small
-                    : isMedium
-                    ? ButtonTextFontSize.medium
-                    : ButtonTextFontSize.large,
+                  fontSize: getResponsiveValue(ButtonTextFontSize),
                 },
               ]}
             >

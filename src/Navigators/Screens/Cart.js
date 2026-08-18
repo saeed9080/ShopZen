@@ -2,36 +2,45 @@ import React, { useState } from 'react';
 import {
   View,
   Text,
-  SafeAreaView,
   FlatList,
   Image,
   TouchableOpacity,
   Modal,
-  StyleSheet,
 } from 'react-native';
 import { Ionicons } from '@react-native-vector-icons/ionicons';
-import { CartStyles, WishlistStyles } from '../../utils/Style';
+import { CartStyles } from '../../utils/Style';
 import useResponsive from '../../hooks/useResponsive';
 import { RegularTextFontSize, ButtonTextFontSize } from '../../utils/Fontsize';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function Cart({
-  cartItems,
+  cartItems = [],
   removeFromCart,
   updateQuantity,
   navigation,
 }) {
-  const { isSmall } = useResponsive();
+  const { getResponsiveValue } = useResponsive();
   const [isModalVisible, setModalVisible] = useState(false);
   const [selectedItem, setSelectedItem] = useState(null);
 
+  // Helper Function: String/Number safe price parser
+  const parsePrice = price => {
+    if (typeof price === 'number') return price;
+    if (typeof price === 'string') {
+      const parsed = parseFloat(price.replace(/[^0-9.]/g, ''));
+      return isNaN(parsed) ? 0 : parsed;
+    }
+    return 0;
+  };
+
   // Bill Calculation Logic
   const subtotal = cartItems.reduce(
-    (acc, curr) => acc + curr.price * curr.quantity,
+    (acc, curr) => acc + parsePrice(curr.price) * (curr.quantity || 1),
     0,
   );
   const deliveryFee = subtotal > 0 ? 5 : 0; // Flat fee or logic based
   const discount = subtotal > 100 ? 10 : 0; // Example discount
-  const total = subtotal + deliveryFee - discount;
+  const total = subtotal > 0 ? subtotal + deliveryFee - discount : 0;
 
   const handleDeletePress = item => {
     setSelectedItem(item);
@@ -39,71 +48,78 @@ export default function Cart({
   };
 
   const confirmDelete = () => {
-    removeFromCart(selectedItem.id);
+    if (selectedItem) {
+      removeFromCart(selectedItem.id);
+    }
     setModalVisible(false);
     setSelectedItem(null);
   };
 
-  const renderCartItem = ({ item }) => (
-    <View style={CartStyles.card}>
-      <Image source={{ uri: item.image }} style={CartStyles.image} />
-      <View style={CartStyles.details}>
-        <Text style={CartStyles.name} numberOfLines={1}>
-          {item.name}
-        </Text>
-        <Text style={CartStyles.category}>{item.category}</Text>
-        <View
-          style={{
-            flexDirection: 'row',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-          }}
-        >
-          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-            <Text style={CartStyles.price}>${item.price * item.quantity}</Text>
-            <Text
-              style={[
-                CartStyles.price,
-                {
-                  textDecorationLine: 'line-through',
-                  color: '#888',
-                  marginLeft: 10,
-                  fontSize: isSmall
-                    ? RegularTextFontSize.small
-                    : RegularTextFontSize.medium,
-                },
-              ]}
-            >
-              ${item.oldPrice}
-            </Text>
-          </View>
+  const renderCartItem = ({ item }) => {
+    const unitPrice = parsePrice(item.price);
+    const itemTotalPrice = (unitPrice * item.quantity).toFixed(2);
 
-          <View style={CartStyles.quantityRow}>
-            <TouchableOpacity
-              onPress={() => updateQuantity(item.id, 'minus')}
-              style={CartStyles.qtyBtn}
-            >
-              <Ionicons name="remove" size={18} color="black" />
-            </TouchableOpacity>
-            <Text style={CartStyles.qtyText}>{item.quantity}</Text>
-            <TouchableOpacity
-              onPress={() => updateQuantity(item.id, 'plus')}
-              style={[CartStyles.qtyBtn, { backgroundColor: '#452CE8' }]}
-            >
-              <Ionicons name="add" size={18} color="#fff" />
-            </TouchableOpacity>
+    return (
+      <View style={CartStyles.card}>
+        <Image source={{ uri: item.image }} style={CartStyles.image} />
+        <View style={CartStyles.details}>
+          <Text style={CartStyles.name} numberOfLines={1}>
+            {item.name}
+          </Text>
+          <Text style={CartStyles.category}>{item.category}</Text>
+          <View
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+            }}
+          >
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <Text style={CartStyles.price}>${itemTotalPrice}</Text>
+              <Text
+                style={[
+                  CartStyles.price,
+                  {
+                    textDecorationLine: 'line-through',
+                    color: '#888',
+                    marginLeft: 10,
+                    fontSize: getResponsiveValue(RegularTextFontSize),
+                  },
+                ]}
+              >
+                {typeof item.oldPrice === 'number'
+                  ? `$${item.oldPrice}`
+                  : item.oldPrice}
+              </Text>
+            </View>
+
+            <View style={CartStyles.quantityRow}>
+              <TouchableOpacity
+                onPress={() => updateQuantity(item.id, 'minus')}
+                style={CartStyles.qtyBtn}
+              >
+                <Ionicons name="remove" size={18} color="black" />
+              </TouchableOpacity>
+              <Text style={CartStyles.qtyText}>{item.quantity}</Text>
+              <TouchableOpacity
+                onPress={() => updateQuantity(item.id, 'plus')}
+                style={[CartStyles.qtyBtn, { backgroundColor: '#452CE8' }]}
+              >
+                <Ionicons name="add" size={18} color="#fff" />
+              </TouchableOpacity>
+            </View>
           </View>
         </View>
-      </View>
 
-      <TouchableOpacity
-        style={CartStyles.deleteIconBtn}
-        onPress={() => handleDeletePress(item)}
-      >
-        <Ionicons name="trash-outline" size={20} color="red" />
-      </TouchableOpacity>
-    </View>
-  );
+        <TouchableOpacity
+          style={CartStyles.deleteIconBtn}
+          onPress={() => handleDeletePress(item)}
+        >
+          <Ionicons name="trash-outline" size={20} color="red" />
+        </TouchableOpacity>
+      </View>
+    );
+  };
 
   if (cartItems.length === 0) {
     return (
@@ -120,25 +136,23 @@ export default function Cart({
   return (
     <SafeAreaView style={CartStyles.container}>
       {/* Custom Header */}
-      <View style={WishlistStyles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()}>
+      <View style={CartStyles.header}>
+        <TouchableOpacity onPress={() => navigation?.goBack()}>
           <Ionicons name="chevron-back" size={24} color="black" />
         </TouchableOpacity>
         <Text
           style={[
-            WishlistStyles.headerTitle,
+            CartStyles.headerTitle,
             {
-              fontSize: isSmall
-                ? ButtonTextFontSize.medium
-                : ButtonTextFontSize.large,
+              fontSize: getResponsiveValue(ButtonTextFontSize),
             },
           ]}
         >
           My Cart
         </Text>
         <TouchableOpacity
-          style={WishlistStyles.notification}
-          onPress={() => navigation.navigate('Notifications')}
+          style={CartStyles.notification}
+          onPress={() => navigation?.navigate('Notifications')}
         >
           <Ionicons name="notifications-outline" size={25} color="#555" />
         </TouchableOpacity>
@@ -150,24 +164,28 @@ export default function Cart({
         renderItem={renderCartItem}
         contentContainerStyle={{ padding: 20 }}
         ListFooterComponent={
-          <View style={styles.summaryContainer}>
-            <View style={styles.summaryRow}>
-              <Text style={styles.summaryLabel}>Subtotal</Text>
-              <Text style={styles.summaryValue}>${subtotal}</Text>
-            </View>
-            <View style={styles.summaryRow}>
-              <Text style={styles.summaryLabel}>Delivery Fee</Text>
-              <Text style={styles.summaryValue}>${deliveryFee}</Text>
-            </View>
-            <View style={styles.summaryRow}>
-              <Text style={styles.summaryLabel}>Discount</Text>
-              <Text style={[styles.summaryValue, { color: 'green' }]}>
-                -${discount}
+          <View style={CartStyles.summaryContainer}>
+            <View style={CartStyles.summaryRow}>
+              <Text style={CartStyles.summaryLabel}>Subtotal</Text>
+              <Text style={CartStyles.summaryValue}>
+                ${subtotal.toFixed(2)}
               </Text>
             </View>
-            <View style={[styles.summaryRow, styles.totalBorder]}>
-              <Text style={styles.totalLabel}>Total</Text>
-              <Text style={styles.totalValue}>${total}</Text>
+            <View style={CartStyles.summaryRow}>
+              <Text style={CartStyles.summaryLabel}>Delivery Fee</Text>
+              <Text style={CartStyles.summaryValue}>
+                ${deliveryFee.toFixed(2)}
+              </Text>
+            </View>
+            <View style={CartStyles.summaryRow}>
+              <Text style={CartStyles.summaryLabel}>Discount</Text>
+              <Text style={[CartStyles.summaryValue, { color: 'green' }]}>
+                -${discount.toFixed(2)}
+              </Text>
+            </View>
+            <View style={[CartStyles.summaryRow, CartStyles.totalBorder]}>
+              <Text style={CartStyles.totalLabel}>Total</Text>
+              <Text style={CartStyles.totalPrice}>${total.toFixed(2)}</Text>
             </View>
           </View>
         }
@@ -186,12 +204,12 @@ export default function Cart({
             <Text style={CartStyles.modalTitle}>Remove from Cart?</Text>
 
             {selectedItem && (
-              <View style={styles.modalItemPreview}>
+              <View style={CartStyles.modalItemPreview}>
                 <Image
                   source={{ uri: selectedItem.image }}
-                  style={styles.modalImage}
+                  style={CartStyles.modalImage}
                 />
-                <Text style={styles.modalItemName} numberOfLines={1}>
+                <Text style={CartStyles.modalItemName} numberOfLines={1}>
                   {selectedItem.name}
                 </Text>
               </View>
@@ -221,37 +239,3 @@ export default function Cart({
     </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  summaryContainer: {
-    marginTop: 10,
-    padding: 15,
-    backgroundColor: '#F9F9F9',
-    borderRadius: 15,
-  },
-  summaryRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 8,
-  },
-  summaryLabel: { color: '#666', fontSize: 14 },
-  summaryValue: { fontWeight: '600', color: '#333' },
-  totalBorder: {
-    borderTopWidth: 1,
-    borderColor: '#EEE',
-    paddingTop: 10,
-    marginTop: 5,
-  },
-  totalLabel: { fontSize: 16, fontWeight: '700' },
-  totalValue: { fontSize: 18, fontWeight: '800', color: '#452CE8' },
-  modalItemPreview: {
-    alignItems: 'center',
-    marginVertical: 15,
-    backgroundColor: '#F5F5F5',
-    padding: 10,
-    borderRadius: 12,
-    width: '100%',
-  },
-  modalImage: { width: 60, height: 60, borderRadius: 8, marginBottom: 5 },
-  modalItemName: { fontWeight: '600', color: '#333' },
-});

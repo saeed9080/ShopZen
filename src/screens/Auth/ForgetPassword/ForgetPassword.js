@@ -1,10 +1,4 @@
-import {
-  SafeAreaView,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { Text, TextInput, TouchableOpacity, View } from 'react-native';
 import React, { useState } from 'react';
 import { ForgetPasswordStyles } from '../../../utils/Style';
 import {
@@ -12,15 +6,38 @@ import {
   ButtonTextFontSize,
   RegularTextFontSize,
 } from '../../../utils/Fontsize';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialDesignIcons } from '@react-native-vector-icons/material-design-icons';
 import useResponsive from '../../../hooks/useResponsive';
 
 export default function ForgetPassword({ navigation }) {
-  const { width, height, isSmall, isMedium, isLarge } = useResponsive();
+  const { getResponsiveValue } = useResponsive();
   const [email, setEmail] = useState('');
-  const [visible, setVisible] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
+
+  const handleEmailChange = text => {
+    setEmail(text);
+    if (errorMessage) setErrorMessage('');
+  };
+
+  const validateEmail = emailInput => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(emailInput);
+  };
 
   const handleContinue = () => {
+    // 1️⃣ Check empty field
+    if (!email.trim()) {
+      setErrorMessage('Please fill the field.');
+      return;
+    }
+
+    // 2️⃣ Check valid email format
+    if (!validateEmail(email.trim())) {
+      setErrorMessage('Please enter a valid email address.');
+      return;
+    }
+    setErrorMessage('');
     navigation.navigate('OTPVerify');
   };
 
@@ -31,11 +48,7 @@ export default function ForgetPassword({ navigation }) {
           style={[
             ForgetPasswordStyles.boldText,
             {
-              fontSize: isSmall
-                ? BoldTextFontSize.small
-                : isMedium
-                ? BoldTextFontSize.medium
-                : BoldTextFontSize.large,
+              fontSize: getResponsiveValue(BoldTextFontSize),
             },
           ]}
         >
@@ -45,11 +58,7 @@ export default function ForgetPassword({ navigation }) {
           style={[
             ForgetPasswordStyles.regularText,
             {
-              fontSize: isSmall
-                ? RegularTextFontSize.small
-                : isMedium
-                ? RegularTextFontSize.medium
-                : RegularTextFontSize.large,
+              fontSize: getResponsiveValue(RegularTextFontSize),
             },
           ]}
         >
@@ -62,11 +71,7 @@ export default function ForgetPassword({ navigation }) {
           style={[
             ForgetPasswordStyles.labelText,
             {
-              fontSize: isSmall
-                ? RegularTextFontSize.small
-                : isMedium
-                ? RegularTextFontSize.medium
-                : RegularTextFontSize.large,
+              fontSize: getResponsiveValue(RegularTextFontSize),
             },
           ]}
         >
@@ -77,11 +82,7 @@ export default function ForgetPassword({ navigation }) {
             style={[
               ForgetPasswordStyles.input,
               {
-                fontSize: isSmall
-                  ? RegularTextFontSize.small
-                  : isMedium
-                  ? RegularTextFontSize.medium
-                  : RegularTextFontSize.large,
+                fontSize: getResponsiveValue(RegularTextFontSize),
               },
             ]}
             placeholder="Enter your email"
@@ -89,16 +90,24 @@ export default function ForgetPassword({ navigation }) {
             autoCapitalize="none" // Email me uppercase avoid kare
             autoCorrect={false} // Autocorrect avoid kare
             value={email}
-            onChangeText={text => setEmail(text)}
+            onChangeText={handleEmailChange}
           />
-          <MaterialDesignIcons
-            name={'email-outline'}
-            size={22}
-            color="#888"
-            onPress={() => setVisible(!visible)}
-          />
+          <MaterialDesignIcons name={'email-outline'} size={22} color="#888" />
         </View>
       </View>
+      {/* ✅ Error Message Display */}
+      {errorMessage ? (
+        <Text
+          style={[
+            ForgetPasswordStyles.errorText,
+            {
+              fontSize: getResponsiveValue(RegularTextFontSize),
+            },
+          ]}
+        >
+          {errorMessage}
+        </Text>
+      ) : null}
       <TouchableOpacity
         style={ForgetPasswordStyles.buttonContainer}
         onPress={handleContinue}
@@ -107,11 +116,7 @@ export default function ForgetPassword({ navigation }) {
           style={[
             ForgetPasswordStyles.buttonText,
             {
-              fontSize: isSmall
-                ? ButtonTextFontSize.small
-                : isMedium
-                ? ButtonTextFontSize.medium
-                : ButtonTextFontSize.large,
+              fontSize: getResponsiveValue(ButtonTextFontSize),
             },
           ]}
         >

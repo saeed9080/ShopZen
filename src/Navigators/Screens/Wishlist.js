@@ -1,20 +1,13 @@
 import React from 'react';
-import {
-  View,
-  Text,
-  SafeAreaView,
-  FlatList,
-  Image,
-  TouchableOpacity,
-  StyleSheet,
-} from 'react-native';
+import { View, Text, FlatList, Image, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@react-native-vector-icons/ionicons';
 import { RegularTextFontSize, ButtonTextFontSize } from '../../utils/Fontsize';
 import { WishlistStyles } from '../../utils/Style';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import useResponsive from '../../hooks/useResponsive';
 
-export default function Wishlist({ savedItems, toggleSave, navigation }) {
-  const { isSmall } = useResponsive();
+export default function Wishlist({ savedItems = [], toggleSave, navigation }) {
+  const { getResponsiveValue } = useResponsive();
   const renderSavedItem = ({ item }) => (
     <TouchableOpacity
       style={WishlistStyles.productCard} // Wahi HomeScreen wala style
@@ -34,9 +27,7 @@ export default function Wishlist({ savedItems, toggleSave, navigation }) {
         style={[
           WishlistStyles.productName,
           {
-            fontSize: isSmall
-              ? RegularTextFontSize.small
-              : RegularTextFontSize.medium,
+            fontSize: getResponsiveValue(RegularTextFontSize),
           },
         ]}
         numberOfLines={2}
@@ -88,9 +79,7 @@ export default function Wishlist({ savedItems, toggleSave, navigation }) {
           style={[
             WishlistStyles.headerTitle,
             {
-              fontSize: isSmall
-                ? ButtonTextFontSize.medium
-                : ButtonTextFontSize.large,
+              fontSize: getResponsiveValue(ButtonTextFontSize),
             },
           ]}
         >
@@ -110,13 +99,11 @@ export default function Wishlist({ savedItems, toggleSave, navigation }) {
           style={[
             WishlistStyles.countText,
             {
-              fontSize: isSmall
-                ? RegularTextFontSize.medium
-                : RegularTextFontSize.large,
+              fontSize: getResponsiveValue(RegularTextFontSize),
             },
           ]}
         >
-          {savedItems.length}
+          {savedItems.length} {savedItems.length === 1 ? 'item' : 'items'}
         </Text>
       </View>
 
@@ -140,9 +127,7 @@ export default function Wishlist({ savedItems, toggleSave, navigation }) {
             style={[
               WishlistStyles.emptyTitle,
               {
-                fontSize: isSmall
-                  ? ButtonTextFontSize.medium
-                  : ButtonTextFontSize.large,
+                fontSize: getResponsiveValue(ButtonTextFontSize),
               },
             ]}
           >
@@ -152,9 +137,7 @@ export default function Wishlist({ savedItems, toggleSave, navigation }) {
             style={[
               WishlistStyles.emptySubtitle,
               {
-                fontSize: isSmall
-                  ? RegularTextFontSize.small
-                  : RegularTextFontSize.medium,
+                fontSize: getResponsiveValue(RegularTextFontSize),
               },
             ]}
           >
@@ -169,9 +152,7 @@ export default function Wishlist({ savedItems, toggleSave, navigation }) {
               style={[
                 WishlistStyles.exploreText,
                 {
-                  fontSize: isSmall
-                    ? RegularTextFontSize.medium
-                    : RegularTextFontSize.large,
+                  fontSize: getResponsiveValue(RegularTextFontSize),
                 },
               ]}
             >
@@ -183,7 +164,3 @@ export default function Wishlist({ savedItems, toggleSave, navigation }) {
     </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  emptyTitle: { fontSize: 22, fontWeight: '700', color: '#323135' },
-});

@@ -1,11 +1,5 @@
 import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  SafeAreaView,
-  SectionList,
-  TouchableOpacity,
-} from 'react-native';
+import { View, Text, SectionList, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@react-native-vector-icons/ionicons';
 import { NotificationStyles } from '../../utils/Style';
 import {
@@ -14,11 +8,11 @@ import {
   ButtonTextFontSize,
 } from '../../utils/Fontsize';
 import useResponsive from '../../hooks/useResponsive';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function Notifications({ navigation }) {
-  const { isSmall } = useResponsive();
-  // Dummy data: Is array ko khali [] kar ke dekhen Empty State check karne ke liye
-  const [notifications, setNotifications] = useState([
+  const { getResponsiveValue } = useResponsive();
+  const [notifications] = useState([
     {
       title: 'Today',
       data: [
@@ -71,6 +65,32 @@ export default function Notifications({ navigation }) {
     },
   ]);
 
+  const renderItem = ({ item }) => (
+    <View style={NotificationStyles.itemContainer}>
+      <View style={NotificationStyles.iconBox}>
+        <Ionicons name={item.icon} size={24} color="black" />
+      </View>
+      <View style={NotificationStyles.textContainer}>
+        <Text
+          style={[
+            NotificationStyles.itemTitle,
+            { fontSize: getResponsiveValue(RegularTextFontSize) },
+          ]}
+        >
+          {item.title}
+        </Text>
+        <Text
+          style={[
+            NotificationStyles.itemDesc,
+            { fontSize: getResponsiveValue(RegularTextFontSize) },
+          ]}
+        >
+          {item.desc}
+        </Text>
+      </View>
+    </View>
+  );
+
   return (
     <SafeAreaView style={NotificationStyles.container}>
       {/* Header */}
@@ -82,7 +102,7 @@ export default function Notifications({ navigation }) {
           style={[
             NotificationStyles.headerTitle,
             {
-              fontSize: BoldTextFontSize.medium,
+              fontSize: getResponsiveValue(BoldTextFontSize),
             },
           ]}
         >
@@ -101,46 +121,14 @@ export default function Notifications({ navigation }) {
               style={[
                 NotificationStyles.sectionHeader,
                 {
-                  fontSize: isSmall
-                    ? RegularTextFontSize.medium
-                    : RegularTextFontSize.large,
+                  fontSize: getResponsiveValue(RegularTextFontSize),
                 },
               ]}
             >
               {title}
             </Text>
           )}
-          renderItem={({ item }) => (
-            <View style={NotificationStyles.itemContainer}>
-              <View style={NotificationStyles.iconBox}>
-                <Ionicons name={item.icon} size={24} color="black" />
-              </View>
-              <View style={NotificationStyles.textContainer}>
-                <Text
-                  style={[
-                    NotificationStyles.itemTitle,
-                    {
-                      fontSize: isSmall
-                        ? RegularTextFontSize.small
-                        : RegularTextFontSize.medium,
-                    },
-                  ]}
-                >
-                  {item.title}
-                </Text>
-                <Text
-                  style={[
-                    NotificationStyles.itemDesc,
-                    {
-                      fontSize: RegularTextFontSize.small,
-                    },
-                  ]}
-                >
-                  {item.desc}
-                </Text>
-              </View>
-            </View>
-          )}
+          renderItem={renderItem}
           ItemSeparatorComponent={() => (
             <View style={NotificationStyles.separator} />
           )}
@@ -160,9 +148,7 @@ export default function Notifications({ navigation }) {
             style={[
               NotificationStyles.emptyTitle,
               {
-                fontSize: isSmall
-                  ? ButtonTextFontSize.medium
-                  : ButtonTextFontSize.large,
+                fontSize: getResponsiveValue(ButtonTextFontSize),
               },
             ]}
           >
@@ -172,9 +158,7 @@ export default function Notifications({ navigation }) {
             style={[
               NotificationStyles.emptyDesc,
               {
-                fontSize: isSmall
-                  ? RegularTextFontSize.medium
-                  : RegularTextFontSize.large,
+                fontSize: getResponsiveValue(RegularTextFontSize),
               },
             ]}
           >

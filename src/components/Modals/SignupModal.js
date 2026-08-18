@@ -13,7 +13,7 @@ import { useNavigation } from '@react-navigation/native';
 
 export default function SignupModal({ modalVisible, setModalVisible }) {
   const navigation = useNavigation();
-  const { isSmall, isMedium } = useResponsive();
+  const { getResponsiveValue } = useResponsive();
   const [doneEnabled, setDoneEnabled] = React.useState(false);
 
   // Animation value
@@ -54,8 +54,16 @@ export default function SignupModal({ modalVisible, setModalVisible }) {
           <View style={SignupModalStyles.successContainer}>
             <LottieView
               style={{
-                width: isSmall ? 50 : isMedium ? 100 : 150,
-                height: isSmall ? 50 : isMedium ? 100 : 150,
+                width: getResponsiveValue({
+                  small: 50,
+                  medium: 100,
+                  large: 150,
+                }),
+                height: getResponsiveValue({
+                  small: 50,
+                  medium: 100,
+                  large: 150,
+                }),
               }}
               source={require('../../assets/JSONFiles/Success.json')}
               autoPlay
@@ -68,11 +76,7 @@ export default function SignupModal({ modalVisible, setModalVisible }) {
               style={[
                 SignupModalStyles.boldText,
                 {
-                  fontSize: isSmall
-                    ? BoldTextFontSize.small
-                    : isMedium
-                    ? BoldTextFontSize.medium
-                    : BoldTextFontSize.large,
+                  fontSize: getResponsiveValue(BoldTextFontSize),
                 },
               ]}
             >
@@ -94,11 +98,7 @@ export default function SignupModal({ modalVisible, setModalVisible }) {
               style={[
                 SignupModalStyles.buttonText,
                 {
-                  fontSize: isSmall
-                    ? ButtonTextFontSize.small
-                    : isMedium
-                    ? ButtonTextFontSize.medium
-                    : ButtonTextFontSize.large,
+                  fontSize: getResponsiveValue(ButtonTextFontSize),
                 },
               ]}
             >

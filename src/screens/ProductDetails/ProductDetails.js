@@ -1,12 +1,5 @@
 import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  Image,
-  ScrollView,
-  TouchableOpacity,
-  SafeAreaView,
-} from 'react-native';
+import { View, Text, Image, ScrollView, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@react-native-vector-icons/ionicons';
 import { ProductDetailsStyles } from '../../utils/Style';
 import useResponsive from '../../hooks/useResponsive';
@@ -15,6 +8,7 @@ import {
   ButtonTextFontSize,
   RegularTextFontSize,
 } from '../../utils/Fontsize';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function ProductDetails({ route, navigation }) {
   const { product } = route.params;
@@ -23,7 +17,7 @@ export default function ProductDetails({ route, navigation }) {
   const [isReviewsVisible, setReviewsVisible] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
 
-  const { isSmall } = useResponsive();
+  const { getResponsiveValue } = useResponsive();
 
   const colors = [
     { name: 'Red', code: '#E44343' },
@@ -46,9 +40,7 @@ export default function ProductDetails({ route, navigation }) {
           style={[
             ProductDetailsStyles.headerTitle,
             {
-              fontSize: isSmall
-                ? ButtonTextFontSize.medium
-                : ButtonTextFontSize.large,
+              fontSize: getResponsiveValue(ButtonTextFontSize),
             },
           ]}
         >
@@ -85,9 +77,7 @@ export default function ProductDetails({ route, navigation }) {
             style={[
               ProductDetailsStyles.productTitle,
               {
-                fontSize: isSmall
-                  ? ButtonTextFontSize.medium
-                  : ButtonTextFontSize.large,
+                fontSize: getResponsiveValue(ButtonTextFontSize),
               },
             ]}
           >
@@ -99,9 +89,7 @@ export default function ProductDetails({ route, navigation }) {
               style={[
                 ProductDetailsStyles.price,
                 {
-                  fontSize: isSmall
-                    ? ButtonTextFontSize.medium
-                    : ButtonTextFontSize.large,
+                  fontSize: getResponsiveValue(ButtonTextFontSize),
                 },
               ]}
             >
@@ -113,9 +101,7 @@ export default function ProductDetails({ route, navigation }) {
                 style={[
                   ProductDetailsStyles.ratingText,
                   {
-                    fontSize: isSmall
-                      ? RegularTextFontSize.small
-                      : RegularTextFontSize.medium,
+                    fontSize: getResponsiveValue(RegularTextFontSize),
                   },
                 ]}
               >
@@ -130,9 +116,7 @@ export default function ProductDetails({ route, navigation }) {
             style={[
               ProductDetailsStyles.sectionTitle,
               {
-                fontSize: isSmall
-                  ? ButtonTextFontSize.small
-                  : ButtonTextFontSize.medium,
+                fontSize: getResponsiveValue(ButtonTextFontSize),
               },
             ]}
           >
@@ -143,9 +127,7 @@ export default function ProductDetails({ route, navigation }) {
               style={[
                 ProductDetailsStyles.description,
                 {
-                  fontSize: isSmall
-                    ? RegularTextFontSize.small
-                    : RegularTextFontSize.medium,
+                  fontSize: getResponsiveValue(RegularTextFontSize),
                 },
               ]}
               numberOfLines={isExpanded ? 0 : 3}
@@ -169,16 +151,14 @@ export default function ProductDetails({ route, navigation }) {
             </TouchableOpacity>
           </View>
 
-          {product.category === 'Fashion' ? (
+          {product?.category === 'Fashion' && (
             <>
               {/* Size Selection */}
               <Text
                 style={[
                   ProductDetailsStyles.sectionTitle,
                   {
-                    fontSize: isSmall
-                      ? ButtonTextFontSize.small
-                      : ButtonTextFontSize.medium,
+                    fontSize: getResponsiveValue(ButtonTextFontSize),
                   },
                 ]}
               >
@@ -207,66 +187,34 @@ export default function ProductDetails({ route, navigation }) {
                   </TouchableOpacity>
                 ))}
               </View>
-
-              {/* Color Selection */}
-              <Text
-                style={[
-                  ProductDetailsStyles.sectionTitle,
-                  {
-                    fontSize: isSmall
-                      ? ButtonTextFontSize.small
-                      : ButtonTextFontSize.medium,
-                  },
-                ]}
-              >
-                Select Color: {selectedColor}
-              </Text>
-              <View style={ProductDetailsStyles.colorRow}>
-                {colors.map(color => (
-                  <TouchableOpacity
-                    key={color.name}
-                    onPress={() => setSelectedColor(color.name)}
-                    style={[
-                      ProductDetailsStyles.colorCircle,
-                      { backgroundColor: color.code },
-                      selectedColor === color.name &&
-                        ProductDetailsStyles.selectedColorCircle,
-                    ]}
-                  />
-                ))}
-              </View>
-            </>
-          ) : (
-            <>
-              {/* Color Selection */}
-              <Text
-                style={[
-                  ProductDetailsStyles.sectionTitle,
-                  {
-                    fontSize: isSmall
-                      ? ButtonTextFontSize.small
-                      : ButtonTextFontSize.medium,
-                  },
-                ]}
-              >
-                Select Color: {selectedColor}
-              </Text>
-              <View style={ProductDetailsStyles.colorRow}>
-                {colors.map(color => (
-                  <TouchableOpacity
-                    key={color.name}
-                    onPress={() => setSelectedColor(color.name)}
-                    style={[
-                      ProductDetailsStyles.colorCircle,
-                      { backgroundColor: color.code },
-                      selectedColor === color.name &&
-                        ProductDetailsStyles.selectedColorCircle,
-                    ]}
-                  />
-                ))}
-              </View>
             </>
           )}
+
+          {/* Color Selection */}
+          <Text
+            style={[
+              ProductDetailsStyles.sectionTitle,
+              {
+                fontSize: getResponsiveValue(ButtonTextFontSize),
+              },
+            ]}
+          >
+            Select Color: {selectedColor}
+          </Text>
+          <View style={ProductDetailsStyles.colorRow}>
+            {colors.map(color => (
+              <TouchableOpacity
+                key={color.name}
+                onPress={() => setSelectedColor(color.name)}
+                style={[
+                  ProductDetailsStyles.colorCircle,
+                  { backgroundColor: color.code },
+                  selectedColor === color.name &&
+                    ProductDetailsStyles.selectedColorCircle,
+                ]}
+              />
+            ))}
+          </View>
 
           {/* Ratings & Reviews Accordion */}
           <TouchableOpacity
@@ -277,9 +225,7 @@ export default function ProductDetails({ route, navigation }) {
               style={[
                 ProductDetailsStyles.sectionTitle,
                 {
-                  fontSize: isSmall
-                    ? ButtonTextFontSize.small
-                    : ButtonTextFontSize.medium,
+                  fontSize: getResponsiveValue(ButtonTextFontSize),
                 },
               ]}
             >
@@ -299,9 +245,7 @@ export default function ProductDetails({ route, navigation }) {
                   style={[
                     ProductDetailsStyles.bigRating,
                     {
-                      fontSize: isSmall
-                        ? BoldTextFontSize.medium
-                        : BoldTextFontSize.large,
+                      fontSize: getResponsiveValue(BoldTextFontSize),
                     },
                   ]}
                 >
@@ -312,9 +256,7 @@ export default function ProductDetails({ route, navigation }) {
                     style={[
                       ProductDetailsStyles.overallText,
                       {
-                        fontSize: isSmall
-                          ? RegularTextFontSize.small
-                          : RegularTextFontSize.medium,
+                        fontSize: getResponsiveValue(RegularTextFontSize),
                       },
                     ]}
                   >
@@ -324,7 +266,7 @@ export default function ProductDetails({ route, navigation }) {
                     style={[
                       ProductDetailsStyles.totalRatings,
                       {
-                        fontSize: RegularTextFontSize.small,
+                        fontSize: getResponsiveValue(RegularTextFontSize),
                       },
                     ]}
                   >
@@ -353,9 +295,7 @@ export default function ProductDetails({ route, navigation }) {
                   style={[
                     ProductDetailsStyles.reviewTitle,
                     {
-                      fontSize: isSmall
-                        ? RegularTextFontSize.medium
-                        : RegularTextFontSize.large,
+                      fontSize: getResponsiveValue(RegularTextFontSize),
                     },
                   ]}
                 >
@@ -365,9 +305,7 @@ export default function ProductDetails({ route, navigation }) {
                   style={[
                     ProductDetailsStyles.reviewText,
                     {
-                      fontSize: isSmall
-                        ? RegularTextFontSize.small
-                        : RegularTextFontSize.medium,
+                      fontSize: getResponsiveValue(RegularTextFontSize),
                     },
                   ]}
                 >
@@ -387,9 +325,7 @@ export default function ProductDetails({ route, navigation }) {
                   style={[
                     ProductDetailsStyles.reviewDate,
                     {
-                      fontSize: isSmall
-                        ? RegularTextFontSize.small
-                        : RegularTextFontSize.medium,
+                      fontSize: getResponsiveValue(RegularTextFontSize),
                     },
                   ]}
                 >
@@ -406,9 +342,7 @@ export default function ProductDetails({ route, navigation }) {
                     style={[
                       ProductDetailsStyles.viewAllReviewsText,
                       {
-                        fontSize: isSmall
-                          ? ButtonTextFontSize.small
-                          : ButtonTextFontSize.medium,
+                        fontSize: getResponsiveValue(ButtonTextFontSize),
                       },
                     ]}
                   >
@@ -433,9 +367,7 @@ export default function ProductDetails({ route, navigation }) {
             style={[
               ProductDetailsStyles.cartBtnText,
               {
-                fontSize: isSmall
-                  ? ButtonTextFontSize.small
-                  : ButtonTextFontSize.medium,
+                fontSize: getResponsiveValue(ButtonTextFontSize),
               },
             ]}
           >

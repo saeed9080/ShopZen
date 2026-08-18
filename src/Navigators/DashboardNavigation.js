@@ -39,6 +39,19 @@ export default function DashboardNavigation({ route }) {
     },
   ]);
 
+  // Global Add To Cart Handler
+  const addToCart = product => {
+    setCartItems(prev => {
+      const existingIndex = prev.findIndex(item => item.id === product.id);
+      if (existingIndex > -1) {
+        const updated = [...prev];
+        updated[existingIndex].quantity += 1;
+        return updated;
+      }
+      return [...prev, { ...product, quantity: 1 }];
+    });
+  };
+
   const removeFromCart = id => {
     setCartItems(prev => prev.filter(item => item.id !== id));
   };
@@ -60,13 +73,22 @@ export default function DashboardNavigation({ route }) {
   };
 
   // Save/Unsave karne ka function
+  // const toggleSave = product => {
+  //   const isExist = savedItems.find(item => item.id === product.id);
+  //   if (isExist) {
+  //     setSavedItems(savedItems.filter(item => item.id !== product.id));
+  //   } else {
+  //     setSavedItems([...savedItems, product]);
+  //   }
+  // };
   const toggleSave = product => {
-    const isExist = savedItems.find(item => item.id === product.id);
-    if (isExist) {
-      setSavedItems(savedItems.filter(item => item.id !== product.id));
-    } else {
-      setSavedItems([...savedItems, product]);
-    }
+    setSavedItems(prev => {
+      const isExist = prev.some(item => item.id === product.id);
+      if (isExist) {
+        return prev.filter(item => item.id !== product.id);
+      }
+      return [...prev, product];
+    });
   };
 
   return (
@@ -141,6 +163,7 @@ export default function DashboardNavigation({ route }) {
             savedItems={savedItems}
             toggleSave={toggleSave}
             selectedLocation={selectedLocation}
+            addToCart={addToCart} // Fixed Missing Prop!
           />
         )}
       </Tab.Screen>

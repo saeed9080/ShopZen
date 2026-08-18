@@ -1,28 +1,12 @@
-import {
-  View,
-  Text,
-  SafeAreaView,
-  TouchableOpacity,
-  Image,
-} from 'react-native';
+import { View, Text, TouchableOpacity, Image } from 'react-native';
 import React from 'react';
 import { LoginOptionsStyles } from '../../utils/Style';
 import useResponsive from '../../hooks/useResponsive';
-import {
-  BoldTextFontSize,
-  ButtonTextFontSize,
-  RegularTextFontSize,
-} from '../../utils/Fontsize';
+import { BoldTextFontSize, ButtonTextFontSize } from '../../utils/Fontsize';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-export default function OnboardingScreen({ navigation }) {
-  const { width, height, isSmall, isMedium, isLarge } = useResponsive();
-  console.log({
-    width: width,
-    height: height,
-    isSmall: isSmall,
-    isMedium: isMedium,
-    isLarge: isLarge,
-  });
+export default function LoginOptions({ navigation }) {
+  const { getResponsiveValue } = useResponsive();
   const handleSubmit = () => {
     navigation.navigate('Login');
   };
@@ -35,11 +19,7 @@ export default function OnboardingScreen({ navigation }) {
             style={[
               LoginOptionsStyles.boldText,
               {
-                fontSize: isSmall
-                  ? BoldTextFontSize.small
-                  : isMedium
-                  ? BoldTextFontSize.medium
-                  : BoldTextFontSize.large,
+                fontSize: getResponsiveValue(BoldTextFontSize),
               },
             ]}
           >
@@ -60,11 +40,7 @@ export default function OnboardingScreen({ navigation }) {
             style={[
               LoginOptionsStyles.loginButtonText,
               {
-                fontSize: isSmall
-                  ? ButtonTextFontSize.small
-                  : isMedium
-                  ? ButtonTextFontSize.medium
-                  : ButtonTextFontSize.large,
+                fontSize: getResponsiveValue(ButtonTextFontSize),
               },
             ]}
           >
@@ -86,11 +62,7 @@ export default function OnboardingScreen({ navigation }) {
             style={[
               LoginOptionsStyles.buttonText,
               {
-                fontSize: isSmall
-                  ? ButtonTextFontSize.small
-                  : isMedium
-                  ? ButtonTextFontSize.medium
-                  : ButtonTextFontSize.large,
+                fontSize: getResponsiveValue(ButtonTextFontSize),
               },
             ]}
           >

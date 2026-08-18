@@ -1,6 +1,8 @@
 import { Platform, StatusBar, StyleSheet } from 'react-native';
 import {
   AllReviewsColors,
+  AuthModalColors,
+  CartColors,
   CreateNewPasswordColors,
   CreateNewPasswordModalColors,
   ForgetPasswordColors,
@@ -8,7 +10,6 @@ import {
   LocationAccessColors,
   LocationSearchColors,
   LoginColors,
-  LoginModalColors,
   LoginOptionsColors,
   NotificationColors,
   OnboardingScreenColors,
@@ -17,11 +18,14 @@ import {
   SearchResultsColors,
   SearchScreenColors,
   SignupColors,
-  SignupModalColors,
   SplashScreenColors,
   TermsAndConditionsModalColors,
   WishlistColors,
 } from './Colors';
+
+// Safe Status Bar Height Constant
+const ANDROID_STATUS_BAR =
+  Platform.OS === 'android' ? StatusBar.currentHeight : 0;
 
 //** ************************** SplashScreen ******************************
 export const SplashScreenStyles = StyleSheet.create({
@@ -41,7 +45,7 @@ export const OnboardingScreenStyles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: OnboardingScreenColors.backgroundColor,
     padding: 50,
-    marginTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
+    marginTop: ANDROID_STATUS_BAR,
   },
   imageContainer: {
     marginBottom: 20,
@@ -70,7 +74,7 @@ export const OnboardingScreenStyles = StyleSheet.create({
   },
   buttonText: {
     color: OnboardingScreenColors.buttonTextColor,
-    fontFamily: 'Poppins-medium',
+    fontFamily: 'Poppins-Medium',
   },
 });
 
@@ -81,7 +85,7 @@ export const LoginOptionsStyles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: LoginOptionsColors.backgroundColor,
     padding: 50,
-    marginTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
+    marginTop: ANDROID_STATUS_BAR,
   },
   topArea: {
     flex: 0.8,
@@ -172,7 +176,7 @@ export const LoginStyles = StyleSheet.create({
     backgroundColor: LoginColors.backgroundColor,
     paddingTop: 50,
     paddingHorizontal: 30,
-    marginTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
+    marginTop: ANDROID_STATUS_BAR,
   },
   textContainer: {
     marginBottom: 40,
@@ -214,6 +218,11 @@ export const LoginStyles = StyleSheet.create({
     paddingVertical: 5,
     marginBottom: 10,
   },
+  errorText: {
+    color: 'red',
+    marginBottom: 10,
+    textAlign: 'center',
+  },
   forgotPasswordContainer: {
     alignItems: 'flex-end',
     marginBottom: 20,
@@ -237,60 +246,6 @@ export const LoginStyles = StyleSheet.create({
   },
 });
 
-//** ************************** LoginModal ******************************
-export const LoginModalStyles = StyleSheet.create({
-  centeredView: {
-    flex: 1,
-  },
-  modalContainer: {
-    flex: 1,
-    justifyContent: 'flex-end',
-    alignItems: 'center',
-    backgroundColor: LoginModalColors.modalContainerBackgroundColor,
-  },
-  modalView: {
-    width: '100%',
-    backgroundColor: LoginModalColors.backgroundColor,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    padding: 35,
-    alignItems: 'center',
-    shadowColor: LoginModalColors.modalViewShadowColor,
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 4,
-    elevation: 5,
-  },
-  textContainer: {
-    marginBottom: 20,
-  },
-  boldText: {
-    marginBottom: 10,
-    color: LoginModalColors.BoldTextColor,
-    fontFamily: 'Poppins-SemiBold',
-  },
-  buttonContainer: {
-    width: '100%',
-    backgroundColor: LoginModalColors.buttonBackgroundColor,
-    paddingVertical: 10,
-    borderRadius: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  buttonText: {
-    color: LoginModalColors.buttonTextColor,
-    fontFamily: 'Poppins-Medium',
-    marginLeft: 10,
-  },
-  successContainer: {
-    alignItems: 'center',
-    marginBottom: 20,
-  },
-});
-
 //** ************************** Signup ******************************
 export const SignupStyles = StyleSheet.create({
   container: {
@@ -298,7 +253,7 @@ export const SignupStyles = StyleSheet.create({
     backgroundColor: SignupColors.backgroundColor,
     paddingTop: 50,
     paddingHorizontal: 30,
-    marginTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
+    marginTop: ANDROID_STATUS_BAR,
   },
   textContainer: {
     marginBottom: 40,
@@ -351,13 +306,10 @@ export const SignupStyles = StyleSheet.create({
     paddingVertical: 5,
     marginBottom: 10,
   },
-  forgotPasswordContainer: {
-    alignItems: 'flex-end',
-    marginBottom: 20,
-  },
-  forgotPasswordText: {
-    color: SignupColors.forgotPasswordTextColor,
-    fontFamily: 'Poppins-Regular',
+  errorText: {
+    color: 'red',
+    marginBottom: 10,
+    textAlign: 'center',
   },
   buttonContainer: {
     width: '100%',
@@ -392,8 +344,8 @@ export const SignupStyles = StyleSheet.create({
   },
 });
 
-//** ************************** SignupModal ******************************
-export const SignupModalStyles = StyleSheet.create({
+//** ************************** Login&SignupModal ******************************
+export const AuthModalStyles = StyleSheet.create({
   centeredView: {
     flex: 1,
   },
@@ -401,16 +353,16 @@ export const SignupModalStyles = StyleSheet.create({
     flex: 1,
     justifyContent: 'flex-end',
     alignItems: 'center',
-    backgroundColor: SignupModalColors.modalContainerBackgroundColor,
+    backgroundColor: AuthModalColors.modalContainerBackgroundColor,
   },
   modalView: {
     width: '100%',
-    backgroundColor: SignupModalColors.backgroundColor,
+    backgroundColor: AuthModalColors.backgroundColor,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     padding: 35,
     alignItems: 'center',
-    shadowColor: SignupModalColors.modalViewShadowColor,
+    shadowColor: AuthModalColors.modalViewShadowColor,
     shadowOffset: {
       width: 0,
       height: 2,
@@ -424,19 +376,19 @@ export const SignupModalStyles = StyleSheet.create({
   },
   boldText: {
     marginBottom: 10,
-    color: SignupModalColors.BoldTextColor,
+    color: AuthModalColors.BoldTextColor,
     fontFamily: 'Poppins-SemiBold',
   },
   buttonContainer: {
     width: '100%',
-    backgroundColor: SignupModalColors.buttonBackgroundColor,
+    backgroundColor: AuthModalColors.buttonBackgroundColor,
     paddingVertical: 10,
     borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
   },
   buttonText: {
-    color: SignupModalColors.buttonTextColor,
+    color: AuthModalColors.buttonTextColor,
     fontFamily: 'Poppins-Medium',
     marginLeft: 10,
   },
@@ -512,7 +464,7 @@ export const ForgetPasswordStyles = StyleSheet.create({
     backgroundColor: ForgetPasswordColors.backgroundColor,
     paddingTop: 50,
     paddingHorizontal: 30,
-    marginTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
+    marginTop: ANDROID_STATUS_BAR,
   },
   textContainer: {
     marginBottom: 40,
@@ -547,6 +499,11 @@ export const ForgetPasswordStyles = StyleSheet.create({
     paddingHorizontal: 15,
     paddingVertical: 5,
   },
+  errorText: {
+    color: 'red',
+    marginBottom: 10,
+    textAlign: 'center',
+  },
   buttonContainer: {
     width: '100%',
     backgroundColor: ForgetPasswordColors.buttonBackgroundColor,
@@ -568,7 +525,7 @@ export const OTPVerifyStyles = StyleSheet.create({
     backgroundColor: OTPVerifyColors.backgroundColor,
     paddingTop: 50,
     paddingHorizontal: 30,
-    marginTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
+    marginTop: ANDROID_STATUS_BAR,
   },
   textContainer: {
     marginBottom: 20,
@@ -636,7 +593,7 @@ export const CreateNewPasswordStyles = StyleSheet.create({
     backgroundColor: CreateNewPasswordColors.backgroundColor,
     paddingTop: 50,
     paddingHorizontal: 30,
-    marginTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
+    marginTop: ANDROID_STATUS_BAR,
   },
   textContainer: {
     marginBottom: 40,
@@ -763,7 +720,7 @@ export const LocationAccessStyles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: LocationAccessColors.backgroundColor,
     padding: 50,
-    marginTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
+    marginTop: ANDROID_STATUS_BAR,
   },
   textContainer: {
     marginBottom: 50,
@@ -800,7 +757,7 @@ export const LocationSearchStyles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: LocationSearchColors.backgroundColor,
-    marginTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
+    marginTop: ANDROID_STATUS_BAR,
   },
   textContainer: {
     marginVertical: 30,
@@ -873,7 +830,7 @@ export const HomeScreenStyles = StyleSheet.create({
     flex: 1,
     backgroundColor: HomeScreenColors.backgroundColor,
     paddingHorizontal: 15,
-    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight + 20 : 0,
+    paddingTop: ANDROID_STATUS_BAR + 20,
   },
   LNContainer: {
     flexDirection: 'row',
@@ -1032,7 +989,7 @@ export const NotificationStyles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: 20,
-    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight + 15 : 15,
+    paddingTop: ANDROID_STATUS_BAR + 15,
     paddingBottom: 10,
   },
   headerTitle: {
@@ -1045,7 +1002,7 @@ export const NotificationStyles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 40,
-    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight + 15 : 15,
+    paddingTop: ANDROID_STATUS_BAR + 15,
   },
   bellCircle: {
     marginBottom: 20,
@@ -1113,7 +1070,7 @@ export const SearchScreenStyles = StyleSheet.create({
     flex: 1,
     backgroundColor: SearchScreenColors.backgroundColor,
     paddingHorizontal: 15,
-    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight + 20 : 0,
+    paddingTop: ANDROID_STATUS_BAR + 20,
   },
   backButton: {
     marginBottom: 20,
@@ -1186,7 +1143,7 @@ export const SearchResultsStyles = StyleSheet.create({
     flex: 1,
     backgroundColor: SearchResultsColors.backgroundColor,
     paddingHorizontal: 15,
-    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight + 20 : 0,
+    paddingTop: ANDROID_STATUS_BAR + 20,
   },
   header: {
     flexDirection: 'row',
@@ -1240,7 +1197,7 @@ export const SearchResultsStyles = StyleSheet.create({
   },
   productName: {
     fontWeight: '500',
-    color: WishlistColors.productNameColor,
+    color: SearchResultsColors.productNameColor,
     marginTop: 8,
     lineHeight: 18,
   },
@@ -1281,7 +1238,7 @@ export const ProductDetailsStyles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: ProductDetailsColors.backgroundColor,
-    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight + 20 : 0,
+    paddingTop: ANDROID_STATUS_BAR + 20,
   },
   header: {
     flexDirection: 'row',
@@ -1444,7 +1401,7 @@ export const AllReviewsStyles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: AllReviewsColors.backgroundColor,
-    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight + 20 : 0,
+    paddingTop: ANDROID_STATUS_BAR + 20,
   },
   header: {
     flexDirection: 'row',
@@ -1487,6 +1444,10 @@ export const AllReviewsStyles = StyleSheet.create({
     justifyContent: 'center',
     marginRight: 10,
   },
+  filterChips: {
+    height: 50,
+    marginBottom: 10,
+  },
   activeChip: {
     backgroundColor: AllReviewsColors.activeChipBackgroundColor,
     borderColor: AllReviewsColors.activeChipBorderColor,
@@ -1518,7 +1479,7 @@ export const WishlistStyles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: WishlistColors.backgroundColor,
-    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight + 20 : 0,
+    paddingTop: ANDROID_STATUS_BAR + 20,
   },
   header: {
     flexDirection: 'row',
@@ -1640,11 +1601,15 @@ export const WishlistStyles = StyleSheet.create({
 export const CartStyles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFF',
-    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight + 20 : 0,
+    backgroundColor: CartColors.backgroundColor,
+    paddingTop: ANDROID_STATUS_BAR + 20,
   },
   header: { padding: 20, borderBottomWidth: 1, borderColor: '#F1F1F1' },
   headerTitle: { fontSize: 22, fontWeight: '700', textAlign: 'center' },
+  notification: {
+    alignItems: 'flex-end',
+    justifyContent: 'center',
+  },
   card: {
     flexDirection: 'row',
     backgroundColor: '#F9F9F9',
@@ -1660,10 +1625,18 @@ export const CartStyles = StyleSheet.create({
   image: { width: 80, height: 80, borderRadius: 12 },
   details: { flex: 1, marginLeft: 15 },
   name: { fontSize: 16, fontWeight: '600' },
-  category: { fontSize: 12, color: '#999', marginVertical: 2 },
-  price: { fontSize: 18, fontWeight: '700', color: '#452CE8' },
+  category: {
+    fontSize: 12,
+    color: CartColors.categoryColor,
+    marginVertical: 2,
+  },
+  price: { fontSize: 18, fontWeight: '700', color: CartColors.priceColor },
   quantityRow: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
-  qtyBtn: { backgroundColor: '#EEE', padding: 5, borderRadius: 5 },
+  qtyBtn: {
+    backgroundColor: CartColors.quantityButtonColor,
+    padding: 5,
+    borderRadius: 5,
+  },
   qtyText: { marginHorizontal: 15, fontWeight: 'bold' },
   deleteIconBtn: { position: 'absolute', top: 12, right: 12, padding: 5 },
 
@@ -1675,30 +1648,48 @@ export const CartStyles = StyleSheet.create({
     marginBottom: 15,
   },
   totalLabel: { fontSize: 16, color: '#666' },
-  totalPrice: { fontSize: 20, fontWeight: '800' },
+  totalPrice: {
+    fontSize: 20,
+    fontWeight: '800',
+    color: CartColors.totalPriceColor,
+  },
   checkoutBtn: {
-    backgroundColor: '#452CE8',
+    backgroundColor: CartColors.checkoutButtonColor,
     padding: 18,
     borderRadius: 12,
     alignItems: 'center',
   },
-  checkoutText: { color: '#FFF', fontWeight: '700', fontSize: 16 },
+  checkoutText: {
+    color: CartColors.checkoutButtonTextColor,
+    fontWeight: '700',
+    fontSize: 16,
+  },
 
   // Modal
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.5)',
+    backgroundColor: CartColors.modalOverlayColor,
     justifyContent: 'center',
     alignItems: 'center',
   },
   modalContent: {
-    backgroundColor: '#FFF',
+    backgroundColor: CartColors.modalContentBackgroundColor,
     width: '85%',
     borderRadius: 20,
     padding: 25,
     alignItems: 'center',
   },
   modalTitle: { fontSize: 20, fontWeight: '700', marginBottom: 10 },
+  modalItemPreview: {
+    alignItems: 'center',
+    marginVertical: 15,
+    backgroundColor: '#F5F5F5',
+    padding: 10,
+    borderRadius: 12,
+    width: '100%',
+  },
+  modalImage: { width: 60, height: 60, borderRadius: 8, marginBottom: 5 },
+  modalItemName: { fontWeight: '600', color: '#333' },
   modalSubTitle: {
     fontSize: 14,
     color: '#666',
@@ -1719,7 +1710,7 @@ export const CartStyles = StyleSheet.create({
     alignItems: 'center',
   },
   cancelBtnText: { fontWeight: '600', color: '#666' },
-  confirmBtnText: { color: '#FFF', fontWeight: '700' },
+  confirmBtnText: { color: CartColors.confirmBtnTextColor, fontWeight: '700' },
 
   // Empty State
   emptyContainer: {
@@ -1730,12 +1721,35 @@ export const CartStyles = StyleSheet.create({
     paddingHorizontal: 80,
   },
   emptyImage: { width: 200, height: 200, marginBottom: 20 },
-  emptyTitle: { fontSize: 22, fontWeight: '700', color: '#323135' },
+  emptyTitle: {
+    fontSize: 22,
+    fontWeight: '700',
+    color: CartColors.emptyTitleColor,
+  },
   emptyText: {
     color: '#666',
     textAlign: 'center',
     marginTop: 10,
     lineHeight: 20,
     fontSize: 16,
+  },
+  summaryContainer: {
+    marginTop: 10,
+    padding: 15,
+    backgroundColor: '#F9F9F9',
+    borderRadius: 15,
+  },
+  summaryRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 8,
+  },
+  summaryLabel: { color: '#666', fontSize: 14 },
+  summaryValue: { fontWeight: '600', color: '#333' },
+  totalBorder: {
+    borderTopWidth: 1,
+    borderColor: CartColors.totalBorderColor,
+    paddingTop: 10,
+    marginTop: 5,
   },
 });

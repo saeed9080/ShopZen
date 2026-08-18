@@ -5,31 +5,32 @@ import {
   TextInput,
   FlatList,
   TouchableOpacity,
-  SafeAreaView,
   Image,
 } from 'react-native';
 import { Ionicons } from '@react-native-vector-icons/ionicons';
 import { SearchScreenStyles } from '../../utils/Style'; // Apni existing style use karein
-import useResponsive from '../../hooks/useResponsive';
 import { ButtonTextFontSize, RegularTextFontSize } from '../../utils/Fontsize';
+import useResponsive from '../../hooks/useResponsive';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function SearchScreen({ navigation }) {
-  const { isSmall } = useResponsive();
+  const { getResponsiveValue } = useResponsive();
   const [searchText, setSearchText] = useState('');
+  // 1. Structure state with unique IDs
   const [history, setHistory] = useState([
-    'Jeans',
-    'Casual clothes',
-    'Hoodie',
-    'Nike shoes black',
+    { id: '1', title: 'Jeans' },
+    { id: '2', title: 'Casual clothes' },
+    { id: '3', title: 'Hoodie' },
+    { id: '4', title: 'Nike shoes black' },
   ]);
 
   // Filter logic: Check karta hai ke search text history mein hai ya nahi
   const filteredHistory = history.filter(item =>
-    item.toLowerCase().includes(searchText.toLowerCase()),
+    item.title.toLowerCase().includes(searchText.toLowerCase()),
   );
 
-  const removeHistoryItem = itemToRemove => {
-    setHistory(history.filter(item => item !== itemToRemove));
+  const removeHistoryItem = idToRemove => {
+    setHistory(history.filter(item => item.id !== idToRemove));
   };
 
   const handleSearch = query => {
@@ -87,9 +88,7 @@ export default function SearchScreen({ navigation }) {
             style={[
               SearchScreenStyles.noResultTitle,
               {
-                fontSize: isSmall
-                  ? ButtonTextFontSize.medium
-                  : ButtonTextFontSize.large,
+                fontSize: getResponsiveValue(ButtonTextFontSize),
               },
             ]}
           >
@@ -104,9 +103,7 @@ export default function SearchScreen({ navigation }) {
               style={[
                 SearchScreenStyles.popularSearchesText,
                 {
-                  fontSize: isSmall
-                    ? RegularTextFontSize.medium
-                    : RegularTextFontSize.large,
+                  fontSize: getResponsiveValue(RegularTextFontSize),
                 },
               ]}
             >
@@ -118,9 +115,7 @@ export default function SearchScreen({ navigation }) {
                   style={[
                     SearchScreenStyles.clearAllText,
                     {
-                      fontSize: isSmall
-                        ? RegularTextFontSize.small
-                        : RegularTextFontSize.medium,
+                      fontSize: getResponsiveValue(RegularTextFontSize),
                     },
                   ]}
                 >
@@ -132,21 +127,23 @@ export default function SearchScreen({ navigation }) {
 
           <FlatList
             data={filteredHistory}
-            keyExtractor={item => item}
+            keyExtractor={item => item.id}
             renderItem={({ item }) => (
               <TouchableOpacity
                 style={SearchScreenStyles.historyItem}
-                onPress={() => handleSearch(item)}
+                onPress={() => handleSearch(item.title)}
               >
                 <Text
                   style={[
                     SearchScreenStyles.historyItemText,
-                    { fontSize: RegularTextFontSize.large },
+                    {
+                      fontSize: getResponsiveValue(RegularTextFontSize),
+                    },
                   ]}
                 >
-                  {item}
+                  {item.title}
                 </Text>
-                <TouchableOpacity onPress={() => removeHistoryItem(item)}>
+                <TouchableOpacity onPress={() => removeHistoryItem(item.id)}>
                   <Ionicons
                     name="close-circle-outline"
                     size={20}

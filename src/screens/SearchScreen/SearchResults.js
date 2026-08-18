@@ -1,16 +1,10 @@
 import React from 'react';
-import {
-  View,
-  Text,
-  SafeAreaView,
-  FlatList,
-  Image,
-  TouchableOpacity,
-} from 'react-native';
+import { View, Text, FlatList, Image, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@react-native-vector-icons/ionicons';
 import { SearchResultsStyles } from '../../utils/Style';
 import { ButtonTextFontSize, RegularTextFontSize } from '../../utils/Fontsize';
 import useResponsive from '../../hooks/useResponsive';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const searchResults = [
   {
@@ -64,17 +58,24 @@ const searchResults = [
 ];
 
 export default function SearchResult({ route, navigation }) {
-  const { isSmall } = useResponsive();
+  const { getResponsiveValue } = useResponsive();
   const { query } = route.params || { query: 'Smart Watch' };
 
   const renderItem = ({ item }) => (
-    <View style={SearchResultsStyles.card}>
+    <TouchableOpacity
+      style={SearchResultsStyles.card}
+      onPress={() => navigation.navigate('ProductDetails', { product: item })}
+      activeOpacity={0.8}
+    >
       <View style={SearchResultsStyles.imageContainer}>
         <Image
           source={{ uri: item.image }}
           style={SearchResultsStyles.productImg}
         />
-        <TouchableOpacity style={SearchResultsStyles.wishlistBtn}>
+        <TouchableOpacity
+          style={SearchResultsStyles.wishlistBtn}
+          onPress={() => console.log('Wishlist Toggled', item.id)}
+        >
           <Ionicons name="heart-outline" size={18} color="#000" />
         </TouchableOpacity>
       </View>
@@ -83,9 +84,7 @@ export default function SearchResult({ route, navigation }) {
         style={[
           SearchResultsStyles.productName,
           {
-            fontSize: isSmall
-              ? RegularTextFontSize.small
-              : RegularTextFontSize.medium,
+            fontSize: getResponsiveValue(RegularTextFontSize),
           },
         ]}
         numberOfLines={2}
@@ -98,9 +97,7 @@ export default function SearchResult({ route, navigation }) {
           style={[
             SearchResultsStyles.currentPrice,
             {
-              fontSize: isSmall
-                ? RegularTextFontSize.medium
-                : RegularTextFontSize.large,
+              fontSize: getResponsiveValue(RegularTextFontSize),
             },
           ]}
         >
@@ -110,7 +107,7 @@ export default function SearchResult({ route, navigation }) {
           style={[
             SearchResultsStyles.oldPrice,
             {
-              fontSize: RegularTextFontSize.small,
+              fontSize: getResponsiveValue(RegularTextFontSize),
             },
           ]}
         >
@@ -124,14 +121,14 @@ export default function SearchResult({ route, navigation }) {
           style={[
             SearchResultsStyles.ratingText,
             {
-              fontSize: RegularTextFontSize.small,
+              fontSize: getResponsiveValue(RegularTextFontSize),
             },
           ]}
         >
           {item.rating}
         </Text>
       </View>
-    </View>
+    </TouchableOpacity>
   );
 
   return (
@@ -145,9 +142,7 @@ export default function SearchResult({ route, navigation }) {
           style={[
             SearchResultsStyles.headerTitle,
             {
-              fontSize: isSmall
-                ? ButtonTextFontSize.medium
-                : ButtonTextFontSize.large,
+              fontSize: getResponsiveValue(ButtonTextFontSize),
             },
           ]}
         >
@@ -162,13 +157,11 @@ export default function SearchResult({ route, navigation }) {
           style={[
             SearchResultsStyles.countText,
             {
-              fontSize: isSmall
-                ? RegularTextFontSize.medium
-                : RegularTextFontSize.large,
+              fontSize: getResponsiveValue(RegularTextFontSize),
             },
           ]}
         >
-          230 Items
+          {searchResults.length} Items Found
         </Text>
       </View>
 

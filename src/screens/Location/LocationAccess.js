@@ -1,4 +1,4 @@
-import { View, Text, SafeAreaView, TouchableOpacity } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 import React, { useState } from 'react';
 import { LocationAccessStyles } from '../../utils/Style';
 import useResponsive from '../../hooks/useResponsive';
@@ -7,6 +7,7 @@ import {
   ButtonTextFontSize,
   RegularTextFontSize,
 } from '../../utils/Fontsize';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import LottieView from 'lottie-react-native';
 import { LocationAccessColors } from '../../utils/Colors';
 import Geolocation from 'react-native-geolocation-service';
@@ -14,7 +15,7 @@ import { PermissionsAndroid, Platform } from 'react-native';
 import { getAddressFromCoords } from './locationHelper';
 
 export default function LocationAccess({ navigation }) {
-  const { width, height, isSmall, isMedium, isLarge } = useResponsive();
+  const { getResponsiveValue } = useResponsive();
   const [location, setLocation] = useState(null);
 
   const requestLocationPermission = async () => {
@@ -70,8 +71,8 @@ export default function LocationAccess({ navigation }) {
       <View style={LocationAccessStyles.locationContainer}>
         <LottieView
           style={{
-            width: isSmall ? 50 : isMedium ? 100 : 150,
-            height: isSmall ? 50 : isMedium ? 100 : 150,
+            width: getResponsiveValue({ small: 50, medium: 100, large: 150 }),
+            height: getResponsiveValue({ small: 50, medium: 100, large: 150 }),
           }}
           source={require('../../assets/JSONFiles/Location.json')}
           autoPlay
@@ -84,11 +85,7 @@ export default function LocationAccess({ navigation }) {
           style={[
             LocationAccessStyles.boldText,
             {
-              fontSize: isSmall
-                ? BoldTextFontSize.small
-                : isMedium
-                ? BoldTextFontSize.medium
-                : BoldTextFontSize.large,
+              fontSize: getResponsiveValue(BoldTextFontSize),
             },
           ]}
         >
@@ -98,11 +95,7 @@ export default function LocationAccess({ navigation }) {
           style={[
             LocationAccessStyles.regularText,
             {
-              fontSize: isSmall
-                ? RegularTextFontSize.small
-                : isMedium
-                ? RegularTextFontSize.medium
-                : RegularTextFontSize.large,
+              fontSize: getResponsiveValue(RegularTextFontSize),
             },
           ]}
         >
@@ -123,11 +116,7 @@ export default function LocationAccess({ navigation }) {
             {
               color: LocationAccessColors.buttonTextColor1,
               fontFamily: 'Poppins-Medium',
-              fontSize: isSmall
-                ? ButtonTextFontSize.small
-                : isMedium
-                ? ButtonTextFontSize.medium
-                : ButtonTextFontSize.large,
+              fontSize: getResponsiveValue(ButtonTextFontSize),
             },
           ]}
         >
@@ -145,11 +134,7 @@ export default function LocationAccess({ navigation }) {
             {
               color: LocationAccessColors.buttonTextColor2,
               fontFamily: 'Poppins-SemiBold',
-              fontSize: isSmall
-                ? ButtonTextFontSize.small
-                : isMedium
-                ? ButtonTextFontSize.medium
-                : ButtonTextFontSize.large,
+              fontSize: getResponsiveValue(ButtonTextFontSize),
             },
           ]}
         >

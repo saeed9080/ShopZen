@@ -1,33 +1,68 @@
-import {
-  SafeAreaView,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { Text, TextInput, TouchableOpacity, View } from 'react-native';
 import React, { useState } from 'react';
-import { LoginStyles } from '../../utils/Style';
+import { AuthModalStyles, LoginStyles } from '../../utils/Style';
 import {
   BoldTextFontSize,
   ButtonTextFontSize,
   RegularTextFontSize,
 } from '../../utils/Fontsize';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialDesignIcons } from '@react-native-vector-icons/material-design-icons';
-import LoginModal from '../../components/Modals/LoginModal';
+// import LoginModal from '../../components/Modals/LoginModal';
 import useResponsive from '../../hooks/useResponsive';
+import SuccessActionModal from '../../components/Modals/SuccessActionModal';
 
 export default function Login({ navigation }) {
-  const { width, height, isSmall, isMedium, isLarge } = useResponsive();
+  const { getResponsiveValue } = useResponsive();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [visible, setVisible] = useState(false);
-  const [modalVisible, setModalVisible] = useState(false);
+  const [isModalVisible, setModalVisible] = useState(false);
+
+  // ✅ Validation state
+  const [errorMessage, setErrorMessage] = useState('');
+
+  // ✅ Solution 1: Inputs Change Handlers
+  const handleEmailChange = text => {
+    setEmail(text);
+    if (errorMessage) setErrorMessage('');
+  };
+
+  const handlePasswordChange = text => {
+    setPassword(text);
+    if (errorMessage) setErrorMessage('');
+  };
 
   const handleForgetPassword = () => {
     navigation.navigate('ForgetPassword');
   };
 
+  const validateEmail = emailInput => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(emailInput);
+  };
+
   const handleLogin = () => {
+    // 1️⃣ Check empty fields
+    if (!email.trim() || !password.trim()) {
+      setErrorMessage('Please fill in all fields.');
+      return;
+    }
+
+    // 2️⃣ Check valid email format
+    if (!validateEmail(email.trim())) {
+      setErrorMessage('Please enter a valid email address.');
+      return;
+    }
+
+    // 3️⃣ Check minimum password length
+    if (password.length < 6) {
+      setErrorMessage('Password must be at least 6 characters.');
+      return;
+    }
+
+    // ✅ Clear error and proceed
+    setErrorMessage('');
     setModalVisible(true);
   };
 
@@ -38,11 +73,7 @@ export default function Login({ navigation }) {
           style={[
             LoginStyles.boldText,
             {
-              fontSize: isSmall
-                ? BoldTextFontSize.small
-                : isMedium
-                ? BoldTextFontSize.medium
-                : BoldTextFontSize.large,
+              fontSize: getResponsiveValue(BoldTextFontSize),
             },
           ]}
         >
@@ -54,11 +85,7 @@ export default function Login({ navigation }) {
           style={[
             LoginStyles.labelText,
             {
-              fontSize: isSmall
-                ? RegularTextFontSize.small
-                : isMedium
-                ? RegularTextFontSize.medium
-                : RegularTextFontSize.large,
+              fontSize: getResponsiveValue(RegularTextFontSize),
             },
           ]}
         >
@@ -69,11 +96,7 @@ export default function Login({ navigation }) {
             style={[
               LoginStyles.input,
               {
-                fontSize: isSmall
-                  ? RegularTextFontSize.small
-                  : isMedium
-                  ? RegularTextFontSize.medium
-                  : RegularTextFontSize.large,
+                fontSize: getResponsiveValue(RegularTextFontSize),
               },
             ]}
             placeholder="Enter your email"
@@ -81,14 +104,9 @@ export default function Login({ navigation }) {
             autoCapitalize="none" // Email me uppercase avoid kare
             autoCorrect={false} // Autocorrect avoid kare
             value={email}
-            onChangeText={text => setEmail(text)}
+            onChangeText={handleEmailChange}
           />
-          <MaterialDesignIcons
-            name={'email-outline'}
-            size={22}
-            color="#888"
-            onPress={() => setVisible(!visible)}
-          />
+          <MaterialDesignIcons name={'email-outline'} size={22} color="#888" />
         </View>
       </View>
       <View style={LoginStyles.inputContainer}>
@@ -96,11 +114,7 @@ export default function Login({ navigation }) {
           style={[
             LoginStyles.labelText,
             {
-              fontSize: isSmall
-                ? RegularTextFontSize.small
-                : isMedium
-                ? RegularTextFontSize.medium
-                : RegularTextFontSize.large,
+              fontSize: getResponsiveValue(RegularTextFontSize),
             },
           ]}
         >
@@ -111,11 +125,7 @@ export default function Login({ navigation }) {
             style={[
               LoginStyles.input,
               {
-                fontSize: isSmall
-                  ? RegularTextFontSize.small
-                  : isMedium
-                  ? RegularTextFontSize.medium
-                  : RegularTextFontSize.large,
+                fontSize: getResponsiveValue(RegularTextFontSize),
               },
             ]}
             secureTextEntry={!visible}
@@ -124,7 +134,7 @@ export default function Login({ navigation }) {
             autoCapitalize="none"
             autoCorrect={false}
             value={password}
-            onChangeText={text => setPassword(text)}
+            onChangeText={handlePasswordChange}
           />
           <MaterialDesignIcons
             name={visible ? 'eye-outline' : 'eye-off-outline'}
@@ -141,11 +151,7 @@ export default function Login({ navigation }) {
             style={[
               LoginStyles.forgotPasswordText,
               {
-                fontSize: isSmall
-                  ? ButtonTextFontSize.small
-                  : isMedium
-                  ? ButtonTextFontSize.medium
-                  : ButtonTextFontSize.large,
+                fontSize: getResponsiveValue(ButtonTextFontSize),
               },
             ]}
           >
@@ -153,6 +159,19 @@ export default function Login({ navigation }) {
           </Text>
         </TouchableOpacity>
       </View>
+      {/* ✅ Error Message Display */}
+      {errorMessage ? (
+        <Text
+          style={[
+            LoginStyles.errorText,
+            {
+              fontSize: getResponsiveValue(RegularTextFontSize),
+            },
+          ]}
+        >
+          {errorMessage}
+        </Text>
+      ) : null}
       <TouchableOpacity
         style={LoginStyles.buttonContainer}
         onPress={handleLogin}
@@ -161,20 +180,24 @@ export default function Login({ navigation }) {
           style={[
             LoginStyles.buttonText,
             {
-              fontSize: isSmall
-                ? ButtonTextFontSize.small
-                : isMedium
-                ? ButtonTextFontSize.medium
-                : ButtonTextFontSize.large,
+              fontSize: getResponsiveValue(ButtonTextFontSize),
             },
           ]}
         >
           Login
         </Text>
       </TouchableOpacity>
-      <LoginModal
+      {/* <LoginModal
         modalVisible={modalVisible}
         setModalVisible={setModalVisible}
+      /> */}
+      <SuccessActionModal
+        modalVisible={isModalVisible}
+        setModalVisible={setModalVisible}
+        title="Login Successful!"
+        buttonText="Done"
+        styles={AuthModalStyles}
+        onPressAction={() => navigation.navigate('DashboardNavigation')}
       />
     </SafeAreaView>
   );

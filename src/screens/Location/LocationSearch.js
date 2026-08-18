@@ -1,10 +1,10 @@
 import {
   View,
   Text,
-  SafeAreaView,
   TouchableOpacity,
   TextInput,
   FlatList,
+  ActivityIndicator,
 } from 'react-native';
 import React, { useState } from 'react';
 import { LocationSearchStyles } from '../../utils/Style';
@@ -14,82 +14,71 @@ import {
   ButtonTextFontSize,
   RegularTextFontSize,
 } from '../../utils/Fontsize';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialDesignIcons } from '@react-native-vector-icons/material-design-icons';
 import Geolocation from 'react-native-geolocation-service';
 import { getAddressFromCoords } from './locationHelper';
+import { GOOGLE_MAPS_API_KEY } from '../../utils/Constants';
 
 export default function LocationSearch({ navigation }) {
-  const { isSmall, isMedium, isLarge } = useResponsive();
+  const { getResponsiveValue } = useResponsive();
   const [location, setLocation] = useState('');
   const [results, setResults] = useState([]);
+  const [loading, setLoading] = useState(false);
 
   const useCurrentLocation = () => {
+    setLoading(true);
     Geolocation.getCurrentPosition(
       async position => {
         const { latitude, longitude } = position.coords;
 
         const address = await getAddressFromCoords(latitude, longitude);
-
+        setLoading(false);
         if (address) {
-          setResults([{ id: '1', name: address }]);
+          selectLocation(address);
+        } else {
+          alert('Unable to resolve address from coordinates.');
         }
       },
       error => {
+        setLoading(false);
         alert('Unable to get current location');
       },
-      { enableHighAccuracy: true },
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 },
     );
   };
 
-  // const useCurrentLocation = () => {
-  //   Geolocation.getCurrentPosition(
-  //     position => {
-  //       const coords = `${position.coords.latitude}, ${position.coords.longitude}`;
-  //       setResults([{ id: '1', name: coords }]);
-  //     },
-  //     error => {
-  //       console.log(error);
-  //       alert('Unable to get current location');
-  //     },
-  //     { enableHighAccuracy: true },
-  //   );
-  // };
-
-  const handleSearch = async text => {
-    setLocation(text);
-
-    if (text.length < 2) {
+  // API Call Execution
+  const fetchPlaces = async text => {
+    if (text.trim().length < 2) {
       setResults([]);
       return;
     }
 
     try {
       const res = await fetch(
-        `https://maps.googleapis.com/maps/api/place/autocomplete/json?input=${text}&key=AIzaSyCHxBDFVN6gM7dMBo-OfK5_tK4Z527zidQ&components=country:pk`,
+        `https://maps.googleapis.com/maps/api/place/autocomplete/json?input=${encodeURIComponent(
+          text,
+        )}&key=${GOOGLE_MAPS_API_KEY}&components=country:pk`,
       );
 
       const json = await res.json();
 
-      const data = json.predictions.map((item, index) => ({
-        id: index.toString(),
-        name: item.description,
-      }));
-
-      setResults(data);
+      if (json.predictions) {
+        const data = json.predictions.map(item => ({
+          id: item.place_id, // ✅ Unique Google Place ID instead of index
+          name: item.description,
+        }));
+        setResults(data);
+      }
     } catch (error) {
-      console.log(error);
+      console.error('Places Search Error:', error);
     }
   };
-
-  // const handleSearch = text => {
-  //   setLocation(text);
-  //   if (text.trim() !== '') {
-  //     // Dummy result — in production, call Google Places API here
-  //     setResults([{ id: '1', name: text }]);
-  //   } else {
-  //     setResults([]);
-  //   }
-  // };
+  const handleSearch = text => {
+    setLocation(text);
+    fetchPlaces(text);
+  };
 
   const selectLocation = name => {
     navigation.navigate('DashboardNavigation', { selectedLocation: name });
@@ -102,11 +91,7 @@ export default function LocationSearch({ navigation }) {
           style={[
             LocationSearchStyles.boldText,
             {
-              fontSize: isSmall
-                ? BoldTextFontSize.small
-                : isMedium
-                ? BoldTextFontSize.medium
-                : BoldTextFontSize.large,
+              fontSize: getResponsiveValue(BoldTextFontSize),
             },
           ]}
         >
@@ -121,11 +106,7 @@ export default function LocationSearch({ navigation }) {
             style={[
               LocationSearchStyles.input,
               {
-                fontSize: isSmall
-                  ? RegularTextFontSize.small
-                  : isMedium
-                  ? RegularTextFontSize.medium
-                  : RegularTextFontSize.large,
+                fontSize: getResponsiveValue(RegularTextFontSize),
               },
             ]}
             placeholder="Find your location"
@@ -149,22 +130,23 @@ export default function LocationSearch({ navigation }) {
       <TouchableOpacity
         style={LocationSearchStyles.buttonContainer}
         onPress={useCurrentLocation}
+        disabled={loading}
       >
-        <MaterialDesignIcons name="map-marker" size={35} color="#452CE8" />
-        <Text
-          style={[
-            LocationSearchStyles.buttonText,
-            {
-              fontSize: isSmall
-                ? ButtonTextFontSize.small
-                : isMedium
-                ? ButtonTextFontSize.medium
-                : ButtonTextFontSize.large,
-            },
-          ]}
-        >
-          Use my current location
-        </Text>
+        {loading ? (
+          <ActivityIndicator color="#452CE8" />
+        ) : (
+          <>
+            <MaterialDesignIcons name="map-marker" size={35} color="#452CE8" />
+            <Text
+              style={[
+                LocationSearchStyles.buttonText,
+                { fontSize: getResponsiveValue(ButtonTextFontSize) },
+              ]}
+            >
+              Use my current location
+            </Text>
+          </>
+        )}
       </TouchableOpacity>
 
       <View style={LocationSearchStyles.searchResultsContainer}>
@@ -172,11 +154,7 @@ export default function LocationSearch({ navigation }) {
           style={[
             LocationSearchStyles.searchResultText,
             {
-              fontSize: isSmall
-                ? RegularTextFontSize.small
-                : isMedium
-                ? RegularTextFontSize.medium
-                : RegularTextFontSize.large,
+              fontSize: getResponsiveValue(RegularTextFontSize),
             },
           ]}
         >
@@ -196,11 +174,7 @@ export default function LocationSearch({ navigation }) {
               style={[
                 LocationSearchStyles.resultText,
                 {
-                  fontSize: isSmall
-                    ? RegularTextFontSize.small
-                    : isMedium
-                    ? RegularTextFontSize.medium
-                    : RegularTextFontSize.large,
+                  fontSize: getResponsiveValue(RegularTextFontSize),
                 },
               ]}
             >

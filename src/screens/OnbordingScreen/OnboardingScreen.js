@@ -1,10 +1,4 @@
-import {
-  View,
-  Text,
-  Image,
-  SafeAreaView,
-  TouchableOpacity,
-} from 'react-native';
+import { View, Text, Image, TouchableOpacity } from 'react-native';
 import React from 'react';
 import { OnboardingScreenStyles } from '../../utils/Style';
 import useResponsive from '../../hooks/useResponsive';
@@ -13,16 +7,10 @@ import {
   ButtonTextFontSize,
   RegularTextFontSize,
 } from '../../utils/Fontsize';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function OnboardingScreen({ navigation }) {
-  const { width, height, isSmall, isMedium, isLarge } = useResponsive();
-  console.log({
-    width: width,
-    height: height,
-    isSmall: isSmall,
-    isMedium: isMedium,
-    isLarge: isLarge,
-  });
+  const { getResponsiveValue } = useResponsive();
   const handleSubmit = () => {
     navigation.navigate('LoginOptions');
   };
@@ -33,8 +21,8 @@ export default function OnboardingScreen({ navigation }) {
         <Image
           source={require('../../assets/Images/OnboardingScreen.png')}
           style={{
-            width: isSmall ? 200 : isMedium ? 300 : 400,
-            height: isLarge ? 400 : isMedium ? 300 : 200,
+            width: getResponsiveValue({ small: 200, medium: 300, large: 400 }),
+            height: getResponsiveValue({ small: 200, medium: 300, large: 400 }),
             resizeMode: 'contain',
           }}
         />
@@ -44,11 +32,7 @@ export default function OnboardingScreen({ navigation }) {
           style={[
             OnboardingScreenStyles.boldText,
             {
-              fontSize: isSmall
-                ? BoldTextFontSize.small
-                : isMedium
-                ? BoldTextFontSize.medium
-                : BoldTextFontSize.large,
+              fontSize: getResponsiveValue(BoldTextFontSize),
             },
           ]}
         >
@@ -58,11 +42,7 @@ export default function OnboardingScreen({ navigation }) {
           style={[
             OnboardingScreenStyles.regularText,
             {
-              fontSize: isSmall
-                ? RegularTextFontSize.small
-                : isMedium
-                ? RegularTextFontSize.medium
-                : RegularTextFontSize.large,
+              fontSize: getResponsiveValue(RegularTextFontSize),
             },
           ]}
         >
@@ -79,11 +59,7 @@ export default function OnboardingScreen({ navigation }) {
           style={[
             OnboardingScreenStyles.buttonText,
             {
-              fontSize: isSmall
-                ? ButtonTextFontSize.small
-                : isMedium
-                ? ButtonTextFontSize.medium
-                : ButtonTextFontSize.large,
+              fontSize: getResponsiveValue(ButtonTextFontSize),
             },
           ]}
         >

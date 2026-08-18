@@ -1,37 +1,91 @@
-import {
-  SafeAreaView,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { Text, TextInput, TouchableOpacity, View } from 'react-native';
 import React, { useState } from 'react';
-import { SignupStyles } from '../../utils/Style';
+import { AuthModalStyles, SignupStyles } from '../../utils/Style';
 import {
   BoldTextFontSize,
   ButtonTextFontSize,
   RegularTextFontSize,
 } from '../../utils/Fontsize';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import useResponsive from '../../hooks/useResponsive';
 import { MaterialDesignIcons } from '@react-native-vector-icons/material-design-icons';
-import SignupModal from '../../components/Modals/SignupModal';
+// import SignupModal from '../../components/Modals/SignupModal';
 import TermsAndConditionsModal from '../../components/Modals/TermsAndConditionsModal';
+import SuccessActionModal from '../../components/Modals/SuccessActionModal';
 
-export default function Signup() {
-  const { isSmall, isMedium } = useResponsive();
+export default function Signup({ navigation }) {
+  const { getResponsiveValue } = useResponsive();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [visible, setVisible] = useState(false);
-  const [modalVisible, setModalVisible] = useState(false);
+  const [isModalVisible, setModalVisible] = useState(false);
   const [agree, setAgree] = useState(false); // checkbox state
   const [termsModal, setTermsModal] = useState(false); // terms modal state
+  // ✅ Separate visibility states for password fields
+  const [passwordVisible, setPasswordVisible] = useState(false);
+  const [confirmPasswordVisible, setConfirmPasswordVisible] = useState(false);
+  // ✅ Validation Error State
+  const [errorMessage, setErrorMessage] = useState('');
+
+  // ✅ Solution 1: Handlers for Signup Fields
+  const handleEmailChange = text => {
+    setEmail(text);
+    if (errorMessage) setErrorMessage('');
+  };
+
+  const handlePasswordChange = text => {
+    setPassword(text);
+    if (errorMessage) setErrorMessage('');
+  };
+
+  const handleConfirmPasswordChange = text => {
+    setConfirmPassword(text);
+    if (errorMessage) setErrorMessage('');
+  };
+
+  const handleCheckboxToggle = () => {
+    setAgree(!agree);
+    if (errorMessage) setErrorMessage('');
+  };
+
+  const validateEmail = emailInput => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(emailInput);
+  };
 
   const handleSignup = () => {
+    // 1️⃣ Check terms agreement
     if (!agree) {
-      alert('Please agree to the Terms & Conditions before signing up.');
+      setErrorMessage('Please agree to the Terms & Conditions.');
       return;
     }
+
+    // 2️⃣ Check empty fields
+    if (!email.trim() || !password.trim() || !confirmPassword.trim()) {
+      setErrorMessage('Please fill in all fields.');
+      return;
+    }
+
+    // 3️⃣ Email format validation
+    if (!validateEmail(email.trim())) {
+      setErrorMessage('Please enter a valid email address.');
+      return;
+    }
+
+    // 4️⃣ Password length check
+    if (password.length < 8) {
+      setErrorMessage('Password must be at least 8 characters long.');
+      return;
+    }
+
+    // 5️⃣ Password match check
+    if (password !== confirmPassword) {
+      setErrorMessage('Passwords do not match.');
+      return;
+    }
+
+    // ✅ All checks passed
+    setErrorMessage('');
     setModalVisible(true);
   };
 
@@ -43,11 +97,7 @@ export default function Signup() {
           style={[
             SignupStyles.boldText,
             {
-              fontSize: isSmall
-                ? BoldTextFontSize.small
-                : isMedium
-                ? BoldTextFontSize.medium
-                : BoldTextFontSize.large,
+              fontSize: getResponsiveValue(BoldTextFontSize),
             },
           ]}
         >
@@ -66,14 +116,9 @@ export default function Signup() {
             autoCapitalize="none" // Email me uppercase avoid kare
             autoCorrect={false} // Autocorrect avoid kare
             value={email}
-            onChangeText={setEmail}
+            onChangeText={handleEmailChange}
           />
-          <MaterialDesignIcons
-            name={'email-outline'}
-            size={22}
-            color="#888"
-            onPress={() => setVisible(!visible)}
-          />
+          <MaterialDesignIcons name={'email-outline'} size={22} color="#888" />
         </View>
       </View>
 
@@ -83,18 +128,18 @@ export default function Signup() {
         <View style={SignupStyles.passwordWrapper}>
           <TextInput
             style={SignupStyles.input}
-            secureTextEntry={!visible}
+            secureTextEntry={!passwordVisible}
             placeholder="Enter your password"
             autoCapitalize="none"
             autoCorrect={false}
             value={password}
-            onChangeText={setPassword}
+            onChangeText={handlePasswordChange}
           />
           <MaterialDesignIcons
-            name={visible ? 'eye-outline' : 'eye-off-outline'}
+            name={passwordVisible ? 'eye-outline' : 'eye-off-outline'}
             size={22}
             color="#888"
-            onPress={() => setVisible(!visible)}
+            onPress={() => setPasswordVisible(!passwordVisible)}
           />
         </View>
       </View>
@@ -105,18 +150,18 @@ export default function Signup() {
         <View style={SignupStyles.confirmPasswordWrapper}>
           <TextInput
             style={SignupStyles.input}
-            secureTextEntry={!visible}
+            secureTextEntry={!confirmPasswordVisible}
             placeholder="Enter your password"
             autoCapitalize="none"
             autoCorrect={false}
             value={confirmPassword}
-            onChangeText={setConfirmPassword}
+            onChangeText={handleConfirmPasswordChange}
           />
           <MaterialDesignIcons
-            name={visible ? 'eye-outline' : 'eye-off-outline'}
+            name={confirmPasswordVisible ? 'eye-outline' : 'eye-off-outline'}
             size={22}
             color="#888"
-            onPress={() => setVisible(!visible)}
+            onPress={() => setConfirmPasswordVisible(!confirmPasswordVisible)}
           />
         </View>
       </View>
@@ -124,7 +169,7 @@ export default function Signup() {
       {/* ✅ Terms & Conditions Checkbox */}
       <TouchableOpacity
         style={SignupStyles.checkboxContainer}
-        onPress={() => setAgree(!agree)}
+        onPress={handleCheckboxToggle}
       >
         <View
           style={[
@@ -139,11 +184,7 @@ export default function Signup() {
         </View>
         <Text
           style={{
-            fontSize: isSmall
-              ? RegularTextFontSize.small
-              : isMedium
-              ? RegularTextFontSize.medium
-              : RegularTextFontSize.large,
+            fontSize: getResponsiveValue(RegularTextFontSize),
           }}
         >
           I agree to the{' '}
@@ -155,6 +196,20 @@ export default function Signup() {
           </Text>
         </Text>
       </TouchableOpacity>
+
+      {/* ✅ Error Message Display */}
+      {errorMessage ? (
+        <Text
+          style={[
+            SignupStyles.errorText,
+            {
+              fontSize: getResponsiveValue(RegularTextFontSize),
+            },
+          ]}
+        >
+          {errorMessage}
+        </Text>
+      ) : null}
 
       {/* Signup Button */}
       <TouchableOpacity
@@ -169,11 +224,7 @@ export default function Signup() {
           style={[
             SignupStyles.buttonText,
             {
-              fontSize: isSmall
-                ? ButtonTextFontSize.small
-                : isMedium
-                ? ButtonTextFontSize.medium
-                : ButtonTextFontSize.large,
+              fontSize: getResponsiveValue(ButtonTextFontSize),
             },
           ]}
         >
@@ -182,9 +233,17 @@ export default function Signup() {
       </TouchableOpacity>
 
       {/* Signup Confirmation Modal */}
-      <SignupModal
+      {/* <SignupModal
         modalVisible={modalVisible}
         setModalVisible={setModalVisible}
+      /> */}
+      <SuccessActionModal
+        modalVisible={isModalVisible}
+        setModalVisible={setModalVisible}
+        title="Signup Successful!"
+        buttonText="Done"
+        styles={AuthModalStyles}
+        onPressAction={() => navigation.navigate('LocationAccess')}
       />
 
       {/* Terms & Conditions Modal */}
